@@ -117,4 +117,7 @@ def evaluate_exam(
     if text.startswith("```"):
         lines = text.split("\n")
         text = "\n".join(lines[1:-1])
-    return json.loads(text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"Claude returned invalid grading JSON: {e}") from e

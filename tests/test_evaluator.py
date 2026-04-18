@@ -1,4 +1,6 @@
-from evaluator import run_code
+import json
+from unittest.mock import MagicMock
+from evaluator import run_code, evaluate_exam
 
 
 def test_run_code_captures_print_output():
@@ -42,11 +44,6 @@ def test_run_code_imports_work():
     output, success = run_code("import json; print(json.dumps({'a': 1}))")
     assert output == '{"a": 1}'
     assert success is True
-
-
-import json
-from unittest.mock import MagicMock
-from evaluator import evaluate_exam
 
 
 def _make_exam():
