@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import anthropic
 
 SUBJECTS_DIR = Path(__file__).parent / "Subjects"
 
@@ -25,3 +26,60 @@ Returns an empty string if subjects_dir does not exist or all files fail to pars
             if src.strip():
                 parts.append(src)
     return "\n\n".join(parts)
+
+
+_GENERATION_PROMPT = """You are an expert Python instructor. Generate a Python exam from the course material below.
+
+Requirements:
+- Exactly 20 multiple choice questions, each with 4 options (A/B/C/D) and one correct answer
+- Exactly 6 code writing questions
+- Distribute questions proportionally across all subjects in the material
+- MCQ should test real understanding: code output prediction, common mistakes, syntax
+- Code questions: specify an expected output string; user must write code that prints it
+
+Return ONLY valid JSON — no markdown fences, no extra text — in this exact structure:
+{
+  "mcq": [
+    {
+      "subject": "<subject name>",
+      "question": "<question text>",
+      "options": {"A": "...", "B": "...", "C": "...", "D": "..."},
+      "correct": "<A|B|C|D>"
+    }
+  ],
+  "code": [
+    {
+      "subject": "<subject name>",
+      "prompt": "Write code that produces the following output:",
+      "expected_output": "<exact string the code should print, without trailing newline>",
+      "solution_code": "<working Python code that prints expected_output>"
+    }
+  ]
+}
+
+Course material:
+"""
+
+
+def generate_exam(notebook_text: str, client: anthropic.Anthropic) -> dict:
+    """Call Claude to generate a 26-question exam from notebook content.
+
+    Retries once on malformed JSON. Raises ValueError after two failures.
+    """
+    for attempt in range(2):
+        response = client.messages.create(
+            model="claude-opus-4-7",
+            max_tokens=8000,
+            messages=[{"role": "user", "content": _GENERATION_PROMPT + notebook_text}],
+        )
+        text = response.content[0].text.strip()
+        if text.startswith("```"):
+            lines = text.split("\n")
+            text = "\n".join(lines[1:-1])
+        try:
+            exam = json.loads(text)
+            if len(exam.get("mcq", [])) == 20 and len(exam.get("code", [])) == 6:
+                return exam
+        except (json.JSONDecodeError, KeyError):
+            pass
+    raise ValueError("Claude returned invalid exam JSON after 2 attempts")
