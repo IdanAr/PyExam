@@ -7,15 +7,20 @@ def run_code(code: str, timeout: int = 10) -> tuple[str, bool]:
 
     output is stdout on success, stderr/traceback on failure, or a timeout message.
     """
+    process = None
     try:
-        result = subprocess.run(
+        process = subprocess.Popen(
             [sys.executable, "-c", code],
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
             text=True,
-            timeout=timeout,
         )
-        if result.returncode == 0:
-            return result.stdout.strip(), True
-        return result.stderr.strip(), False
+        stdout, stderr = process.communicate(timeout=timeout)
+        if process.returncode == 0:
+            return stdout.strip(), True
+        return (stdout + stderr).strip(), False
     except subprocess.TimeoutExpired:
+        if process:
+            process.kill()
+            process.wait()
         return f"TimeoutError: code exceeded {timeout}s limit", False

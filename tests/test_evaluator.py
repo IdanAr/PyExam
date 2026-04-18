@@ -1,4 +1,3 @@
-import pytest
 from evaluator import run_code
 
 
