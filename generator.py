@@ -5,7 +5,11 @@ SUBJECTS_DIR = Path(__file__).parent / "Subjects"
 
 
 def load_notebooks(subjects_dir: Path = SUBJECTS_DIR) -> str:
-    """Read all .ipynb files in subjects_dir and return concatenated text."""
+    """Read all .ipynb files in subjects_dir and return concatenated text.
+
+All cell types (markdown, code, raw) are included; empty cells are skipped.
+Returns an empty string if subjects_dir does not exist or all files fail to parse.
+"""
     if not subjects_dir.exists():
         return ""
     parts = []
@@ -15,9 +19,9 @@ def load_notebooks(subjects_dir: Path = SUBJECTS_DIR) -> str:
                 nb = json.load(f)
         except Exception:
             continue
-        parts.append(f"\n\n=== {nb_path.stem} ===")
+        parts.append(f"=== {nb_path.stem} ===")
         for cell in nb.get("cells", []):
             src = "".join(cell.get("source", []))
             if src.strip():
                 parts.append(src)
-    return "\n".join(parts)
+    return "\n\n".join(parts)
