@@ -42,3 +42,84 @@ def test_run_code_imports_work():
     output, success = run_code("import json; print(json.dumps({'a': 1}))")
     assert output == '{"a": 1}'
     assert success is True
+
+
+import json
+from unittest.mock import MagicMock
+from evaluator import evaluate_exam
+
+
+def _make_exam():
+    mcq = [
+        {
+            "subject": "Python", "question": f"Q{i}?",
+            "options": {"A": "a", "B": "b", "C": "c", "D": "d"},
+            "correct": "A",
+        }
+        for i in range(20)
+    ]
+    code = [
+        {
+            "subject": "Python", "prompt": "Write code:",
+            "expected_output": "5", "solution_code": "print(5)",
+        }
+        for _ in range(6)
+    ]
+    return {"mcq": mcq, "code": code}
+
+
+def _make_eval_response(score=80):
+    return {
+        "score": score,
+        "mcq_results": [
+            {"correct": True, "correct_answer": "A", "explanation": ""}
+            for _ in range(20)
+        ],
+        "code_results": [
+            {"score": 8, "actual_output": "5", "explanation": "Output matched."}
+            for _ in range(6)
+        ],
+    }
+
+
+def _make_client(response_dict):
+    client = MagicMock()
+    response = MagicMock()
+    response.content = [MagicMock(text=json.dumps(response_dict))]
+    client.messages.create.return_value = response
+    return client
+
+
+def test_evaluate_exam_returns_score():
+    client = _make_client(_make_eval_response(score=75))
+    result = evaluate_exam(_make_exam(), {i: "A" for i in range(20)}, {i: "print(5)" for i in range(6)}, client)
+    assert result["score"] == 75
+
+
+def test_evaluate_exam_returns_20_mcq_results():
+    client = _make_client(_make_eval_response())
+    result = evaluate_exam(_make_exam(), {}, {}, client)
+    assert len(result["mcq_results"]) == 20
+    assert "correct" in result["mcq_results"][0]
+    assert "explanation" in result["mcq_results"][0]
+
+
+def test_evaluate_exam_returns_6_code_results():
+    client = _make_client(_make_eval_response())
+    result = evaluate_exam(_make_exam(), {}, {}, client)
+    assert len(result["code_results"]) == 6
+    assert "score" in result["code_results"][0]
+    assert "explanation" in result["code_results"][0]
+
+
+def test_evaluate_exam_includes_code_output_in_claude_prompt():
+    client = _make_client(_make_eval_response())
+    evaluate_exam(_make_exam(), {}, {0: "print(5)"}, client)
+    prompt = client.messages.create.call_args[1]["messages"][0]["content"]
+    assert "5" in prompt  # actual output of print(5)
+
+
+def test_evaluate_exam_handles_empty_answers():
+    client = _make_client(_make_eval_response())
+    result = evaluate_exam(_make_exam(), {}, {}, client)
+    assert result["score"] >= 0  # should not raise
