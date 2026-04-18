@@ -1,5 +1,8 @@
+import json
+import pytest
 from pathlib import Path
-from generator import load_notebooks
+from unittest.mock import MagicMock
+from generator import load_notebooks, generate_exam
 
 SUBJECTS = Path(__file__).parent.parent / "Subjects"
 
@@ -26,11 +29,6 @@ def test_load_notebooks_skips_unreadable_files(tmp_path):
     bad.write_bytes(b"\x90\x91\x92")  # invalid JSON bytes
     text = load_notebooks(tmp_path)
     assert text == ""
-
-
-import json
-from unittest.mock import MagicMock
-from generator import generate_exam
 
 
 def _make_mock_exam():
@@ -100,7 +98,6 @@ def test_generate_exam_retries_on_bad_json():
 
 
 def test_generate_exam_raises_after_two_failures():
-    import pytest
     client = _make_client("bad json")
     with pytest.raises(ValueError):
         generate_exam("text", client)

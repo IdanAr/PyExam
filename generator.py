@@ -66,7 +66,7 @@ def generate_exam(notebook_text: str, client: anthropic.Anthropic) -> dict:
 
     Retries once on malformed JSON. Raises ValueError after two failures.
     """
-    for attempt in range(2):
+    for _ in range(2):
         response = client.messages.create(
             model="claude-opus-4-7",
             max_tokens=8000,
@@ -80,6 +80,6 @@ def generate_exam(notebook_text: str, client: anthropic.Anthropic) -> dict:
             exam = json.loads(text)
             if len(exam.get("mcq", [])) == 20 and len(exam.get("code", [])) == 6:
                 return exam
-        except (json.JSONDecodeError, KeyError):
+        except json.JSONDecodeError:
             pass
     raise ValueError("Claude returned invalid exam JSON after 2 attempts")
