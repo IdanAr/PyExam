@@ -44,7 +44,6 @@ CODE ANSWERS:
 
 Return ONLY valid JSON — no markdown, no extra text:
 {{
-  "score": <integer 0-100>,
   "mcq_results": [
     {{"correct": <true|false>, "correct_answer": "<A|B|C|D>", "explanation": "<empty if correct, brief explanation if wrong>"}}
   ],
@@ -109,7 +108,7 @@ def evaluate_exam(
         code_section="\n\n".join(code_lines),
     )
     response = client.messages.create(
-        model="claude-sonnet-4-6",
+        model="claude-haiku-4-5-20251001",
         max_tokens=4000,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -118,6 +117,10 @@ def evaluate_exam(
         lines = text.split("\n")
         text = "\n".join(lines[1:-1])
     try:
-        return json.loads(text)
+        results = json.loads(text)
     except json.JSONDecodeError as e:
         raise ValueError(f"Claude returned invalid grading JSON: {e}") from e
+    mcq_points = sum(2 for r in results["mcq_results"] if r.get("correct"))
+    code_points = sum(r.get("score", 0) for r in results["code_results"])
+    results["score"] = mcq_points + code_points
+    return results

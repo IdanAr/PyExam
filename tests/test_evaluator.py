@@ -90,7 +90,21 @@ def _make_client(response_dict):
 def test_evaluate_exam_returns_score():
     client = _make_client(_make_eval_response(score=75))
     result = evaluate_exam(_make_exam(), {i: "A" for i in range(20)}, {i: "print(5)" for i in range(6)}, client)
-    assert result["score"] == 75
+    # score is computed from individual results (20 correct MCQ × 2 + 6 code × 8), not from Claude's value
+    assert result["score"] == 88
+
+
+def test_evaluate_exam_score_computed_from_results():
+    response = {
+        "score": 999,  # Claude's value should be ignored
+        "mcq_results": [{"correct": True, "correct_answer": "A", "explanation": ""}] * 18
+                     + [{"correct": False, "correct_answer": "A", "explanation": "wrong"}] * 2,
+        "code_results": [{"score": 10, "actual_output": "5", "explanation": ""}] * 5
+                      + [{"score": 0, "actual_output": "bad", "explanation": "wrong"}] * 1,
+    }
+    client = _make_client(response)
+    result = evaluate_exam(_make_exam(), {}, {}, client)
+    assert result["score"] == 86  # 18×2 + 5×10 + 1×0
 
 
 def test_evaluate_exam_returns_20_mcq_results():

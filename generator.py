@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import anthropic
 from evaluator import run_code
+from history import build_exclusion_list
 
 SUBJECTS_DIR = Path(__file__).parent / "Subjects"
 
@@ -35,8 +36,30 @@ Requirements:
 - Exactly 20 multiple choice questions, each with 4 options (A/B/C/D) and one correct answer
 - Exactly 6 code writing questions
 - Distribute questions proportionally across all subjects in the material
-- MCQ should test real understanding: code output prediction, common mistakes, syntax
 - Code questions: specify an expected output string; user must write code that prints it
+
+MCQ QUESTION TYPE DISTRIBUTION — strictly follow this breakdown across the 20 questions:
+- 6 code output / behavior questions: show a snippet, ask what it prints, returns, or evaluates to
+- 7 theory and concept questions: definitions, purposes, properties, when to use X vs Y — NO code snippet
+- 4 error and exception questions: which code raises an error, what error type, common pitfalls
+- 3 best practice questions: which approach is preferred and why, trade-offs between two options
+
+Theory question examples (no code snippet):
+- "What does the 'immutable' property of tuples mean in Python?"
+- "Which pandas method is used to select rows by label?"
+- "What is the main difference between append() and extend() on a list?"
+- "When should you use a generator instead of a list comprehension?"
+
+VARIETY RULES:
+- Each question must test a different specific concept, function, or scenario
+- Do NOT generate two questions that both test the same method or operator
+- Spread questions across all subjects in the material; do not over-represent one subject
+- Vary difficulty: roughly 6 easy, 10 medium, 4 hard
+
+For MCQ questions that involve reading or analyzing code (e.g. "What does this print?", "What is the output?", "What is the value of x?"):
+- Put the code in the "code_snippet" field (use \\n for newlines)
+- Keep "question" as a clean sentence like "What does the following code output?"
+For purely conceptual MCQ questions (no code to read), omit "code_snippet" or set it to ""
 
 Return ONLY valid JSON — no markdown fences, no extra text — in this exact structure:
 {
@@ -44,6 +67,7 @@ Return ONLY valid JSON — no markdown fences, no extra text — in this exact s
     {
       "subject": "<subject name>",
       "question": "<question text>",
+      "code_snippet": "<optional: Python code to display, use \\n for newlines, or empty string>",
       "options": {"A": "...", "B": "...", "C": "...", "D": "..."},
       "correct": "<A|B|C|D>"
     }
@@ -56,10 +80,7 @@ Return ONLY valid JSON — no markdown fences, no extra text — in this exact s
       "solution_code": "<working Python code that prints expected_output>"
     }
   ]
-}
-
-Course material:
-"""
+}"""
 
 
 def _fix_mcq_code_answers(mcq_list: list[dict]) -> None:
@@ -105,21 +126,39 @@ def _fix_code_expected_outputs(code_list: list[dict]) -> None:
             q["expected_output"] = output
 
 
-def generate_exam(notebook_text: str, client: anthropic.Anthropic) -> dict:
+def generate_exam(
+    notebook_text: str,
+    client: anthropic.Anthropic,
+    history: list[dict] | None = None,
+) -> dict:
     """Call Claude to generate a 26-question exam from notebook content.
 
     Retries once on malformed JSON. Raises ValueError after two failures.
     """
+    exclusion_section = ""
+    if history:
+        exclusions = build_exclusion_list(history)
+        if exclusions:
+            exclusion_lines = "\n".join(f"- {q}" for q in exclusions)
+            exclusion_section = (
+                "\nRECENTLY USED QUESTIONS — do not repeat these or very close variants.\n"
+                "You MAY revisit the same topics from a different angle:\n"
+                f"{exclusion_lines}\n"
+            )
+
     for _ in range(2):
         response = client.messages.create(
-            model="claude-opus-4-7",
+            model="claude-sonnet-4-5",
             max_tokens=8000,
-            messages=[{"role": "user", "content": _GENERATION_PROMPT + notebook_text}],
+            messages=[{
+                "role": "user",
+                "content": _GENERATION_PROMPT + exclusion_section + "\nCourse material:\n" + notebook_text,
+            }],
         )
         text = response.content[0].text.strip()
         if text.startswith("```"):
-            lines = text.split("\n")
-            text = "\n".join(lines[1:-1])
+            lines_list = text.split("\n")
+            text = "\n".join(lines_list[1:-1])
         try:
             exam = json.loads(text)
             if len(exam.get("mcq", [])) == 20 and len(exam.get("code", [])) == 6:

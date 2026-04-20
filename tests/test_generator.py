@@ -265,3 +265,50 @@ def test_generate_exam_calls_both_fixers():
     mock_fix_mcq.assert_called_once_with(fake_exam["mcq"])
     mock_fix_code.assert_called_once_with(fake_exam["code"])
     assert result == fake_exam
+
+
+def test_generate_exam_empty_history_no_exclusions():
+    client = _make_client(json.dumps(_make_mock_exam()))
+    result = generate_exam("notebook text", client, history=[])
+    assert len(result["mcq"]) == 20
+    call_content = client.messages.create.call_args[1]["messages"][0]["content"]
+    assert "RECENTLY USED QUESTIONS" not in call_content
+
+
+def test_generate_exam_injects_exclusions_when_history_provided():
+    history = [
+        {"questions": ["What does list.append return?", "Hello World"]}
+    ]
+    captured_content = []
+
+    client = MagicMock()
+    response = MagicMock()
+    response.content = [MagicMock(text=json.dumps(_make_mock_exam()))]
+
+    def capture_call(**kwargs):
+        captured_content.append(kwargs["messages"][0]["content"])
+        return response
+
+    client.messages.create.side_effect = capture_call
+
+    generate_exam("notebook text", client, history)
+
+    assert len(captured_content) == 1
+    content = captured_content[0]
+    assert "RECENTLY USED QUESTIONS" in content
+    # Verify bullet format
+    assert "- What does list.append return?" in content
+    assert "- Hello World" in content
+    # Verify exclusions appear before course material
+    exclusion_pos = content.index("RECENTLY USED QUESTIONS")
+    course_pos = content.index("Course material:")
+    assert exclusion_pos < course_pos
+
+
+def test_generate_exam_no_history_unchanged():
+    client = _make_client(json.dumps(_make_mock_exam()))
+    result = generate_exam("notebook text", client)
+    assert len(result["mcq"]) == 20
+    assert len(result["code"]) == 6
+    call_content = client.messages.create.call_args[1]["messages"][0]["content"]
+    assert "RECENTLY USED QUESTIONS" not in call_content
