@@ -87,6 +87,14 @@ def _make_client(response_dict):
     return client
 
 
+def _make_client_raw(text: str):
+    client = MagicMock()
+    response = MagicMock()
+    response.content = [MagicMock(text=text)]
+    client.messages.create.return_value = response
+    return client
+
+
 def test_evaluate_exam_returns_score():
     client = _make_client(_make_eval_response(score=75))
     result = evaluate_exam(_make_exam(), {i: "A" for i in range(20)}, {i: "print(5)" for i in range(6)}, client)
@@ -144,12 +152,10 @@ def test_evaluate_exam_handles_trailing_text_after_json():
     # Simulate Claude adding trailing commentary after valid JSON
     dirty_text = raw_json + "\n\nNote: all answers evaluated successfully."
 
-    client = MagicMock()
-    response = MagicMock()
-    response.content = [MagicMock(text=dirty_text)]
-    client.messages.create.return_value = response
+    client = _make_client_raw(dirty_text)
 
     result = evaluate_exam(exam, {i: "A" for i in range(20)}, {i: "print(5)" for i in range(6)}, client)
+    # score recomputed from results: 20 correct MCQ × 2 + 6 code × 8 = 88
     assert result["score"] == 88
 
 
@@ -160,10 +166,8 @@ def test_evaluate_exam_handles_json_after_leading_text():
     raw_json = json.dumps(payload)
     dirty_text = "Here is the grading result:\n" + raw_json
 
-    client = MagicMock()
-    response = MagicMock()
-    response.content = [MagicMock(text=dirty_text)]
-    client.messages.create.return_value = response
+    client = _make_client_raw(dirty_text)
 
     result = evaluate_exam(exam, {i: "A" for i in range(20)}, {i: "print(5)" for i in range(6)}, client)
+    # score recomputed from results: 20 correct MCQ × 2 + 6 code × 8 = 88
     assert result["score"] == 88
