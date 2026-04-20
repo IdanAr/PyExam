@@ -123,6 +123,8 @@ def generate_exam(notebook_text: str, client: anthropic.Anthropic) -> dict:
         try:
             exam = json.loads(text)
             if len(exam.get("mcq", [])) == 20 and len(exam.get("code", [])) == 6:
+                _fix_mcq_code_answers(exam["mcq"])
+                _fix_code_expected_outputs(exam["code"])
                 return exam
         except json.JSONDecodeError:
             pass

@@ -1,7 +1,7 @@
 import json
 import pytest
 from pathlib import Path
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 from generator import load_notebooks, generate_exam, _fix_mcq_code_answers, _fix_code_expected_outputs
 
 SUBJECTS = Path(__file__).parent.parent / "Subjects"
@@ -241,3 +241,27 @@ class TestFixCodeExpectedOutputs:
         }
         _fix_code_expected_outputs([q])
         assert q["expected_output"] == "42"
+
+
+def test_generate_exam_calls_both_fixers():
+    """generate_exam() calls both fixers on the generated exam."""
+    fake_exam = {
+        "mcq": [
+            {
+                "subject": "X", "question": "q", "code_snippet": "",
+                "options": {"A": "1", "B": "2", "C": "3", "D": "4"}, "correct": "A",
+            }
+        ] * 20,
+        "code": [
+            {"subject": "X", "prompt": "p", "expected_output": "1", "solution_code": "print(1)"}
+        ] * 6,
+    }
+    client = _make_client(json.dumps(fake_exam))
+
+    with patch("generator._fix_mcq_code_answers") as mock_fix_mcq, \
+         patch("generator._fix_code_expected_outputs") as mock_fix_code:
+        result = generate_exam("notebook text", client)
+
+    mock_fix_mcq.assert_called_once_with(fake_exam["mcq"])
+    mock_fix_code.assert_called_once_with(fake_exam["code"])
+    assert result == fake_exam
