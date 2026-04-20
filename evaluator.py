@@ -116,8 +116,12 @@ def evaluate_exam(
     if text.startswith("```"):
         lines = text.split("\n")
         text = "\n".join(lines[1:-1])
+    # Find first '{' to skip any leading prose Claude may have prepended
+    start = text.find("{")
+    if start == -1:
+        raise ValueError("Claude returned no JSON object in grading response")
     try:
-        results = json.loads(text)
+        results, _ = json.JSONDecoder().raw_decode(text, start)
     except json.JSONDecodeError as e:
         raise ValueError(f"Claude returned invalid grading JSON: {e}") from e
     mcq_points = sum(2 for r in results["mcq_results"] if r.get("correct"))
