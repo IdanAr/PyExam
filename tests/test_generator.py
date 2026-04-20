@@ -2,7 +2,7 @@ import json
 import pytest
 from pathlib import Path
 from unittest.mock import MagicMock
-from generator import load_notebooks, generate_exam
+from generator import load_notebooks, generate_exam, _fix_mcq_code_answers
 
 SUBJECTS = Path(__file__).parent.parent / "Subjects"
 
@@ -108,3 +108,68 @@ def test_generate_exam_handles_markdown_wrapped_json():
     client = _make_client(wrapped)
     result = generate_exam("text", client)
     assert len(result["mcq"]) == 20
+
+
+class TestFixMcqCodeAnswers:
+    def test_correct_option_text_replaced_when_output_mismatches(self):
+        """When the marked correct option text doesn't match actual output, replace its text."""
+        q = {
+            "subject": "Variables",
+            "question": "What does this print?",
+            "code_snippet": "x = 'Python'\ny = x[1:5:2]\nprint(y)",
+            "options": {"A": "Pyth", "B": "yt", "C": "yto", "D": "Pto"},
+            "correct": "A",
+        }
+        _fix_mcq_code_answers([q])
+        assert q["options"]["A"] == "yh"
+        assert q["correct"] == "A"
+
+    def test_correct_letter_updated_when_output_already_in_options(self):
+        """When actual output already exists as a different option, only the correct letter changes."""
+        q = {
+            "subject": "Variables",
+            "question": "What does this print?",
+            "code_snippet": "x = 'Python'\ny = x[1:5:2]\nprint(y)",
+            "options": {"A": "Pyth", "B": "yh", "C": "yto", "D": "Pto"},
+            "correct": "A",
+        }
+        _fix_mcq_code_answers([q])
+        assert q["correct"] == "B"
+        assert q["options"] == {"A": "Pyth", "B": "yh", "C": "yto", "D": "Pto"}
+
+    def test_no_change_when_already_correct(self):
+        """Questions where the correct option already matches actual output are untouched."""
+        q = {
+            "subject": "Math",
+            "question": "What does this print?",
+            "code_snippet": "print(2 + 2)",
+            "options": {"A": "2", "B": "4", "C": "22", "D": "None"},
+            "correct": "B",
+        }
+        _fix_mcq_code_answers([q])
+        assert q["correct"] == "B"
+        assert q["options"]["B"] == "4"
+
+    def test_skips_questions_without_code_snippet(self):
+        """Theory questions (empty code_snippet) are not touched."""
+        q = {
+            "subject": "OOP",
+            "question": "What is polymorphism?",
+            "code_snippet": "",
+            "options": {"A": "Many forms", "B": "One form", "C": "No form", "D": "Some forms"},
+            "correct": "A",
+        }
+        _fix_mcq_code_answers([q])
+        assert q["correct"] == "A"
+
+    def test_skips_on_code_execution_error(self):
+        """If the snippet raises an exception, the question is left unchanged."""
+        q = {
+            "subject": "Errors",
+            "question": "What does this print?",
+            "code_snippet": "raise ValueError('oops')",
+            "options": {"A": "oops", "B": "None", "C": "Error", "D": "ValueError"},
+            "correct": "A",
+        }
+        _fix_mcq_code_answers([q])
+        assert q["correct"] == "A"  # unchanged

@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import anthropic
+from evaluator import run_code
 
 SUBJECTS_DIR = Path(__file__).parent / "Subjects"
 
@@ -59,6 +60,31 @@ Return ONLY valid JSON — no markdown fences, no extra text — in this exact s
 
 Course material:
 """
+
+
+def _fix_mcq_code_answers(mcq_list: list[dict]) -> None:
+    """Execute each MCQ code snippet and reconcile the correct answer with actual output."""
+    for q in mcq_list:
+        snippet = q.get("code_snippet", "").strip()
+        if not snippet:
+            continue
+
+        output, success = run_code(snippet)
+        if not success:
+            continue
+
+        actual = output.rstrip("\n")
+        correct_letter = q.get("correct", "A")
+
+        if q["options"].get(correct_letter, "").strip() == actual:
+            continue
+
+        for letter, text in q["options"].items():
+            if text.strip() == actual:
+                q["correct"] = letter
+                break
+        else:
+            q["options"][correct_letter] = actual
 
 
 def generate_exam(notebook_text: str, client: anthropic.Anthropic) -> dict:
