@@ -119,8 +119,12 @@ def evaluate_exam(
     # Find first '{' to skip any leading prose Claude may have prepended
     start = text.find("{")
     if start == -1:
-        raise ValueError("Claude returned no JSON object in grading response")
+        preview = text[:200].replace("\n", " ")
+        raise ValueError(
+            f"Claude returned no JSON object in grading response. Response preview: {preview!r}"
+        )
     try:
+        # raw_decode tolerates trailing text after the JSON object; json.loads would raise
         results, _ = json.JSONDecoder().raw_decode(text, start)
     except json.JSONDecodeError as e:
         raise ValueError(f"Claude returned invalid grading JSON: {e}") from e
