@@ -134,3 +134,36 @@ def test_evaluate_exam_handles_empty_answers():
     client = _make_client(_make_eval_response())
     result = evaluate_exam(_make_exam(), {}, {}, client)
     assert result["score"] >= 0  # should not raise
+
+
+def test_evaluate_exam_handles_trailing_text_after_json():
+    """Claude sometimes appends a note after the JSON — must not raise."""
+    exam = _make_exam()
+    payload = _make_eval_response()
+    raw_json = json.dumps(payload)
+    # Simulate Claude adding trailing commentary after valid JSON
+    dirty_text = raw_json + "\n\nNote: all answers evaluated successfully."
+
+    client = MagicMock()
+    response = MagicMock()
+    response.content = [MagicMock(text=dirty_text)]
+    client.messages.create.return_value = response
+
+    result = evaluate_exam(exam, {i: "A" for i in range(20)}, {i: "print(5)" for i in range(6)}, client)
+    assert result["score"] == 88
+
+
+def test_evaluate_exam_handles_json_after_leading_text():
+    """Claude sometimes returns text before the JSON object."""
+    exam = _make_exam()
+    payload = _make_eval_response()
+    raw_json = json.dumps(payload)
+    dirty_text = "Here is the grading result:\n" + raw_json
+
+    client = MagicMock()
+    response = MagicMock()
+    response.content = [MagicMock(text=dirty_text)]
+    client.messages.create.return_value = response
+
+    result = evaluate_exam(exam, {i: "A" for i in range(20)}, {i: "print(5)" for i in range(6)}, client)
+    assert result["score"] == 88
