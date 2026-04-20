@@ -90,6 +90,21 @@ def _fix_mcq_code_answers(mcq_list: list[dict]) -> None:
             q["options"][correct_letter] = actual
 
 
+def _fix_code_expected_outputs(code_list: list[dict]) -> None:
+    """Run each code question's solution_code and sync expected_output to actual output."""
+    for q in code_list:
+        solution = q.get("solution_code", "").strip()
+        if not solution:
+            continue
+
+        output, success = run_code(solution)
+        if not success:
+            continue
+
+        if q.get("expected_output", "") != output:
+            q["expected_output"] = output
+
+
 def generate_exam(notebook_text: str, client: anthropic.Anthropic) -> dict:
     """Call Claude to generate a 26-question exam from notebook content.
 

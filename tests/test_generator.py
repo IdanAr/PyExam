@@ -2,7 +2,7 @@ import json
 import pytest
 from pathlib import Path
 from unittest.mock import MagicMock
-from generator import load_notebooks, generate_exam, _fix_mcq_code_answers
+from generator import load_notebooks, generate_exam, _fix_mcq_code_answers, _fix_code_expected_outputs
 
 SUBJECTS = Path(__file__).parent.parent / "Subjects"
 
@@ -184,3 +184,60 @@ class TestFixMcqCodeAnswers:
         }
         _fix_mcq_code_answers([q])
         assert q["correct"] == "A"  # unchanged
+
+
+class TestFixCodeExpectedOutputs:
+    def test_expected_output_overwritten_when_solution_differs(self):
+        """When solution_code prints something different from expected_output, fix it."""
+        q = {
+            "subject": "Strings",
+            "prompt": "Write code that produces the following output:",
+            "expected_output": "Hello World",
+            "solution_code": "print('hello world')",
+        }
+        _fix_code_expected_outputs([q])
+        assert q["expected_output"] == "hello world"
+
+    def test_no_change_when_solution_matches_expected(self):
+        """When solution_code output already matches expected_output, leave it alone."""
+        q = {
+            "subject": "Math",
+            "prompt": "Write code that produces the following output:",
+            "expected_output": "4",
+            "solution_code": "print(2 + 2)",
+        }
+        _fix_code_expected_outputs([q])
+        assert q["expected_output"] == "4"
+
+    def test_skips_on_solution_code_error(self):
+        """If solution_code raises an exception, expected_output is left unchanged."""
+        q = {
+            "subject": "Errors",
+            "prompt": "Write code that produces the following output:",
+            "expected_output": "42",
+            "solution_code": "raise RuntimeError('bad')",
+        }
+        _fix_code_expected_outputs([q])
+        assert q["expected_output"] == "42"
+
+    def test_multiline_output_preserved(self):
+        """Multiline outputs are stored correctly (run_code strips only outer whitespace)."""
+        q = {
+            "subject": "Loops",
+            "prompt": "Write code that produces the following output:",
+            "expected_output": "wrong",
+            "solution_code": "for i in range(3):\n    print(i)",
+        }
+        _fix_code_expected_outputs([q])
+        assert q["expected_output"] == "0\n1\n2"
+
+    def test_skips_questions_without_solution_code(self):
+        """Questions with empty solution_code are not touched."""
+        q = {
+            "subject": "X",
+            "prompt": "Write code:",
+            "expected_output": "42",
+            "solution_code": "",
+        }
+        _fix_code_expected_outputs([q])
+        assert q["expected_output"] == "42"
