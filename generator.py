@@ -69,11 +69,14 @@ def _fix_mcq_code_answers(mcq_list: list[dict]) -> None:
         if not snippet:
             continue
 
+        if not q.get("options"):
+            continue
+
         output, success = run_code(snippet)
         if not success:
             continue
 
-        actual = output.rstrip("\n")
+        actual = output
         correct_letter = q.get("correct", "A")
 
         if q["options"].get(correct_letter, "").strip() == actual:

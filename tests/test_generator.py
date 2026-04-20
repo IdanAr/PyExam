@@ -121,7 +121,7 @@ class TestFixMcqCodeAnswers:
             "correct": "A",
         }
         _fix_mcq_code_answers([q])
-        assert q["options"]["A"] == "yh"
+        assert q["options"] == {"A": "yh", "B": "yt", "C": "yto", "D": "Pto"}
         assert q["correct"] == "A"
 
     def test_correct_letter_updated_when_output_already_in_options(self):
@@ -161,6 +161,17 @@ class TestFixMcqCodeAnswers:
         }
         _fix_mcq_code_answers([q])
         assert q["correct"] == "A"
+
+    def test_skips_questions_without_options_key(self):
+        """Questions missing the options dict are skipped gracefully."""
+        q = {
+            "subject": "X",
+            "question": "What does this print?",
+            "code_snippet": "print(1)",
+            "correct": "A",
+        }
+        _fix_mcq_code_answers([q])  # must not raise KeyError
+        assert "options" not in q
 
     def test_skips_on_code_execution_error(self):
         """If the snippet raises an exception, the question is left unchanged."""
