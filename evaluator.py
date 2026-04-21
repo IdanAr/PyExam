@@ -98,9 +98,12 @@ def evaluate_exam(
     for i, q in enumerate(exam["code"]):
         exec_result = code_execution[i]
         user_code = code_answers.get(i, "(no answer)")
+        setup = q.get("setup_code", "")
+        setup_line = f"  Setup code:\n{setup}\n" if setup else ""
         code_lines.append(
             f"Code Q{i + 1} [{q['subject']}]: {q['prompt']}\n"
-            f"  Expected output: {q['expected_output']}\n"
+            + setup_line
+            + f"  Expected output: {q['expected_output']}\n"
             f"  User code:\n{user_code}\n"
             f"  Actual output: {exec_result['actual_output']}"
         )

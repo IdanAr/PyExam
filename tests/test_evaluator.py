@@ -192,3 +192,29 @@ def test_evaluate_exam_prepends_setup_code_for_student_execution():
     prompt = client.messages.create.call_args[1]["messages"][0]["content"]
     assert "NameError" not in prompt
     assert "60" in prompt
+
+
+def test_evaluate_exam_includes_setup_code_in_grading_prompt():
+    """setup_code is included in the Claude Haiku grading prompt for full context."""
+    exam = _make_exam()
+    exam["code"][0] = {
+        "subject": "Pandas A",
+        "prompt": "Print the sum of x:",
+        "setup_code": "import pandas as pd\ndf = pd.DataFrame({'x': [1, 2, 3]})",
+        "expected_output": "6",
+        "solution_code": "print(df['x'].sum())",
+    }
+    client = _make_client(_make_eval_response())
+    evaluate_exam(exam, {}, {}, client)
+    prompt = client.messages.create.call_args[1]["messages"][0]["content"]
+    assert "import pandas as pd" in prompt
+    assert "Setup code:" in prompt
+
+
+def test_evaluate_exam_omits_setup_code_line_when_empty():
+    """When setup_code is empty, the grading prompt has no 'Setup code:' line."""
+    exam = _make_exam()  # all questions have setup_code: ""
+    client = _make_client(_make_eval_response())
+    evaluate_exam(exam, {}, {}, client)
+    prompt = client.messages.create.call_args[1]["messages"][0]["content"]
+    assert "Setup code:" not in prompt
