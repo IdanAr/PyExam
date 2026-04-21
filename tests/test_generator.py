@@ -43,6 +43,7 @@ def _make_mock_exam():
     code = [
         {
             "subject": "Test", "prompt": "Write code:",
+            "setup_code": "",
             "expected_output": "5", "solution_code": "print(5)",
         }
         for _ in range(6)
@@ -82,6 +83,7 @@ def test_generate_exam_code_structure():
         assert "solution_code" in q
         assert "prompt" in q
         assert "subject" in q
+        assert "setup_code" in q
 
 
 def test_generate_exam_retries_on_bad_json():

@@ -58,6 +58,7 @@ def _make_exam():
     code = [
         {
             "subject": "Python", "prompt": "Write code:",
+            "setup_code": "",
             "expected_output": "5", "solution_code": "print(5)",
         }
         for _ in range(6)
