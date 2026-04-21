@@ -118,7 +118,9 @@ def _fix_code_expected_outputs(code_list: list[dict]) -> None:
         if not solution:
             continue
 
-        output, success = run_code(solution)
+        setup = q.get("setup_code", "")
+        full_code = (setup + "\n" + solution).strip() if setup else solution
+        output, success = run_code(full_code)
         if not success:
             continue
 

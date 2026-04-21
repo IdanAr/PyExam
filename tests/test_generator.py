@@ -244,6 +244,30 @@ class TestFixCodeExpectedOutputs:
         _fix_code_expected_outputs([q])
         assert q["expected_output"] == "42"
 
+    def test_uses_setup_code_when_running_solution(self):
+        """setup_code is prepended so solution_code can reference its variables."""
+        q = {
+            "subject": "Pandas A",
+            "prompt": "Print the sum of x:",
+            "setup_code": "import pandas as pd\ndf = pd.DataFrame({'x': [10, 20, 30]})",
+            "expected_output": "wrong",
+            "solution_code": "print(df['x'].sum())",
+        }
+        _fix_code_expected_outputs([q])
+        assert q["expected_output"] == "60"
+
+    def test_empty_setup_code_still_works(self):
+        """Empty setup_code behaves the same as before — solution runs standalone."""
+        q = {
+            "subject": "Variables",
+            "prompt": "Write code:",
+            "setup_code": "",
+            "expected_output": "wrong",
+            "solution_code": "print(42)",
+        }
+        _fix_code_expected_outputs([q])
+        assert q["expected_output"] == "42"
+
 
 def test_generate_exam_calls_both_fixers():
     """generate_exam() calls both fixers on the generated exam."""
