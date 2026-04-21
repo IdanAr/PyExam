@@ -77,7 +77,9 @@ def evaluate_exam(
         if not code.strip():
             code_execution.append({"actual_output": "(no answer)", "success": False})
         else:
-            output, success = run_code(code)
+            setup = exam["code"][i].get("setup_code", "")
+            full_code = (setup + "\n" + code).strip() if setup else code
+            output, success = run_code(full_code)
             code_execution.append({"actual_output": output, "success": success})
 
     # Build MCQ section for the prompt

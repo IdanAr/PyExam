@@ -172,3 +172,23 @@ def test_evaluate_exam_handles_json_after_leading_text():
     result = evaluate_exam(exam, {i: "A" for i in range(20)}, {i: "print(5)" for i in range(6)}, client)
     # score recomputed from results: 20 correct MCQ × 2 + 6 code × 8 = 88
     assert result["score"] == 88
+
+
+def test_evaluate_exam_prepends_setup_code_for_student_execution():
+    """setup_code is prepended so student code can reference its variables."""
+    exam = _make_exam()
+    exam["code"][0] = {
+        "subject": "Pandas A",
+        "prompt": "Print the sum of x:",
+        "setup_code": "import pandas as pd\ndf = pd.DataFrame({'x': [10, 20, 30]})",
+        "expected_output": "60",
+        "solution_code": "print(df['x'].sum())",
+    }
+    # Student writes only the logic — NOT the setup
+    student_answers = {0: "print(df['x'].sum())"}
+    client = _make_client(_make_eval_response())
+    evaluate_exam(exam, {i: "A" for i in range(20)}, student_answers, client)
+    # Actual output in the grading prompt must be "60", not a NameError
+    prompt = client.messages.create.call_args[1]["messages"][0]["content"]
+    assert "NameError" not in prompt
+    assert "60" in prompt
