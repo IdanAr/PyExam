@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pyxam — Python Exam Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* ============ Design tokens — dark mode ============ */
+:root {
+  --bg-0: oklch(0.14 0.01 265);
+  --bg-1: oklch(0.17 0.012 265);
+  --bg-2: oklch(0.20 0.014 265);
+  --bg-3: oklch(0.24 0.016 265);
+  --bg-inset: oklch(0.11 0.01 265);
+  --fg-0: oklch(0.97 0.005 265);
+  --fg-1: oklch(0.82 0.008 265);
+  --fg-2: oklch(0.62 0.01 265);
+  --fg-3: oklch(0.45 0.012 265);
+  --line: oklch(0.27 0.015 265);
+  --line-soft: oklch(0.22 0.012 265);
+  --line-strong: oklch(0.40 0.02 265);
+  --accent: oklch(0.72 0.18 290);
+  --accent-dim: oklch(0.55 0.16 290);
+  --accent-bg: oklch(0.30 0.09 290 / 0.35);
+  --accent-glow: oklch(0.72 0.18 290 / 0.45);
+  --ok: oklch(0.82 0.17 145);
+  --ok-bg: oklch(0.30 0.09 145 / 0.25);
+  --warn: oklch(0.82 0.16 80);
+  --warn-bg: oklch(0.30 0.09 80 / 0.25);
+  --err: oklch(0.72 0.17 25);
+  --err-bg: oklch(0.30 0.09 25 / 0.28);
+  --info: oklch(0.78 0.12 230);
+  --f-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --r-xs: 4px; --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-2: 0 8px 24px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.25);
+  --shadow-glow: 0 0 0 1px var(--accent-glow), 0 0 24px var(--accent-glow);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg-0);
+  color: var(--fg-1);
+  font-family: var(--f-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11','ss01','ss03';
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 0%, oklch(0.30 0.12 290 / 0.12), transparent 55%),
+    radial-gradient(circle at 80% 100%, oklch(0.30 0.10 250 / 0.10), transparent 55%);
+  pointer-events: none; z-index: 0;
+}
+code, pre, .mono { font-family: var(--f-mono); }
+::selection { background: var(--accent-bg); color: var(--fg-0); }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--line); border-radius: 8px; border: 2px solid var(--bg-0);
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+button { font-family: inherit; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- ============ Shared constants ============ -->
+<script type="text/babel">
+const SUBJECT_COLORS = {
+  "Control Flow":    "oklch(0.75 0.14 290)",
+  "Data Structures": "oklch(0.75 0.14 210)",
+  "NumPy":           "oklch(0.75 0.14 160)",
+  "Pandas":          "oklch(0.75 0.14 60)",
+  "Matplotlib":      "oklch(0.75 0.14 20)",
+  "Functions":       "oklch(0.75 0.14 330)",
+  "Best Practices":  "oklch(0.75 0.14 110)",
+};
+
+function subjectColor(subject) {
+  return SUBJECT_COLORS[subject] || "var(--accent)";
+}
+
+Object.assign(window, { SUBJECT_COLORS, subjectColor });
+</script>
+
+<!-- ============ Primitives ============ -->
+<script type="text/babel">
+const Icon = ({ name, size = 16, stroke = "currentColor", strokeWidth = 1.75, style: extraStyle }) => {
+  const paths = {
+    play:       <polygon points="6 4 20 12 6 20 6 4" />,
+    check:      <polyline points="4 12 10 18 20 6" />,
+    x:          <><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></>,
+    clock:      <><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15 14" /></>,
+    code:       <><polyline points="8 7 3 12 8 17" /><polyline points="16 7 21 12 16 17" /><line x1="14" y1="5" x2="10" y2="19" /></>,
+    list:       <><line x1="8" y1="6" x2="20" y2="6" /><line x1="8" y1="12" x2="20" y2="12" /><line x1="8" y1="18" x2="20" y2="18" /><circle cx="4" cy="6" r="1" fill="currentColor" /><circle cx="4" cy="12" r="1" fill="currentColor" /><circle cx="4" cy="18" r="1" fill="currentColor" /></>,
+    sparkle:    <path d="M12 3 L13.5 9 L20 10.5 L13.5 12 L12 18 L10.5 12 L4 10.5 L10.5 9 Z" />,
+    flag:       <><path d="M5 21V4h13l-3 4 3 4H5" /></>,
+    arrow_right:<><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></>,
+    arrow_left: <><line x1="19" y1="12" x2="5" y2="12" /><polyline points="11 6 5 12 11 18" /></>,
+    chart:      <><line x1="4" y1="20" x2="4" y2="10" /><line x1="10" y1="20" x2="10" y2="4" /><line x1="16" y1="20" x2="16" y2="14" /><line x1="22" y1="20" x2="2" y2="20" /></>,
+    refresh:    <><polyline points="20 5 20 10 15 10" /><path d="M20 10A8 8 0 1 0 18 17" /></>,
+    settings:   <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></>,
+    history:    <><path d="M3 12A9 9 0 1 0 6 5.3" /><polyline points="3 4 3 10 9 10" /><polyline points="12 7 12 12 16 14" /></>,
+    send:       <><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></>,
+    book:       <path d="M4 4h10a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H4V4zM4 4v13M18 8h2" />,
+    grid:       <><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></>,
+    zap:        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />,
+    trophy:     <><path d="M7 4h10v4a5 5 0 0 1-10 0V4z" /><path d="M5 6H3a3 3 0 0 0 3 3M19 6h2a3 3 0 0 1-3 3" /><path d="M9 17h6M10 17v3h4v-3" /></>,
+    bolt:       <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2" />,
+    loader:     <><line x1="12" y1="2" x2="12" y2="6" /><line x1="12" y1="18" x2="12" y2="22" /><line x1="4.93" y1="4.93" x2="7.76" y2="7.76" /><line x1="16.24" y1="16.24" x2="19.07" y2="19.07" /><line x1="2" y1="12" x2="6" y2="12" /><line x1="18" y1="12" x2="22" y2="12" /><line x1="4.93" y1="19.07" x2="7.76" y2="16.24" /><line x1="16.24" y1="7.76" x2="19.07" y2="4.93" /></>,
+    alert:      <><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></>,
+  };
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+      stroke={stroke} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"
+      style={{ flexShrink: 0, ...extraStyle }}>
+      {paths[name]}
+    </svg>
+  );
+};
+
+const Tag = ({ children, color, variant = "soft" }) => {
+  const c = color || "var(--accent)";
+  const style = variant === "soft"
+    ? { color: c, background: `color-mix(in oklch, ${c} 14%, transparent)`, border: `1px solid color-mix(in oklch, ${c} 30%, transparent)` }
+    : { color: c, border: `1px solid ${c}`, background: "transparent" };
+  return (
+    <span style={{
+      display: "inline-flex", alignItems: "center", gap: 6,
+      fontFamily: "var(--f-mono)", fontSize: 11, letterSpacing: 0.3,
+      padding: "2px 8px", borderRadius: 999, textTransform: "uppercase",
+      fontWeight: 500, ...style,
+    }}>
+      {children}
+    </span>
+  );
+};
+
+const Btn = ({ children, variant = "primary", size = "md", icon, iconRight, onClick, disabled, style: extraStyle }) => {
+  const sizes = {
+    sm: { padding: "6px 12px", fontSize: 12, height: 30 },
+    md: { padding: "9px 16px", fontSize: 13, height: 38 },
+    lg: { padding: "12px 22px", fontSize: 14, height: 46 },
+  };
+  const variants = {
+    primary: {
+      background: "linear-gradient(180deg, var(--accent) 0%, var(--accent-dim) 100%)",
+      color: "white",
+      border: "1px solid oklch(0.80 0.18 290 / 0.6)",
+      boxShadow: "0 2px 8px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,.15)",
+    },
+    secondary: {
+      background: "var(--bg-2)", color: "var(--fg-0)", border: "1px solid var(--line)",
+    },
+    ghost: {
+      background: "transparent", color: "var(--fg-1)", border: "1px solid transparent",
+    },
+    danger: {
+      background: "color-mix(in oklch, var(--err) 15%, transparent)",
+      color: "var(--err)",
+      border: "1px solid color-mix(in oklch, var(--err) 40%, transparent)",
+    },
+    success: {
+      background: "linear-gradient(180deg, var(--ok) 0%, color-mix(in oklch, var(--ok) 80%, black) 100%)",
+      color: "oklch(0.18 0.04 145)",
+      border: "1px solid color-mix(in oklch, var(--ok) 70%, transparent)",
+      boxShadow: "0 2px 8px color-mix(in oklch, var(--ok) 40%, transparent), inset 0 1px 0 rgba(255,255,255,.2)",
+      fontWeight: 600,
+    },
+  };
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      style={{
+        display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
+        borderRadius: "var(--r-md)", fontWeight: 500, fontFamily: "var(--f-sans)",
+        transition: "all 120ms ease", whiteSpace: "nowrap",
+        opacity: disabled ? 0.4 : 1,
+        cursor: disabled ? "not-allowed" : "pointer",
+        ...sizes[size], ...variants[variant], ...extraStyle,
+      }}
+      onMouseEnter={(e) => !disabled && (e.currentTarget.style.filter = "brightness(1.1)")}
+      onMouseLeave={(e) => (e.currentTarget.style.filter = "")}
+    >
+      {icon && <Icon name={icon} size={size === "lg" ? 18 : 14} />}
+      {children}
+      {iconRight && <Icon name={iconRight} size={size === "lg" ? 18 : 14} />}
+    </button>
+  );
+};
+
+const CodeBlock = ({ code, padded = true, small = false }) => {
+  const tokens = React.useMemo(() => {
+    const KW = new Set(["if","elif","else","while","for","in","return","def","class","import","from","as","print","and","or","not","is","None","True","False","lambda","try","except","finally","with","continue","break","pass","yield","raise","global","nonlocal"]);
+    const BUILTIN = new Set(["range","len","str","int","float","list","dict","set","tuple","print","map","filter","sum","min","max","enumerate","zip","type","sorted","abs","round","open","input","bool"]);
+    const lines = code.split("\n");
+    return lines.map((line, li) => {
+      const parts = [];
+      let i = 0;
+      while (i < line.length) {
+        const rest = line.slice(i);
+        const cm = rest.match(/^#[^\n]*/);
+        if (cm) { parts.push(["cmt", cm[0]]); i += cm[0].length; continue; }
+        const sm = rest.match(/^(['"])((?:\\.|(?!\1).)*)\1/);
+        if (sm) { parts.push(["str", sm[0]]); i += sm[0].length; continue; }
+        const nm = rest.match(/^\d+\.?\d*/);
+        if (nm) { parts.push(["num", nm[0]]); i += nm[0].length; continue; }
+        const im = rest.match(/^[A-Za-z_][A-Za-z0-9_]*/);
+        if (im) {
+          const w = im[0];
+          const kind = KW.has(w) ? "kw" : BUILTIN.has(w) ? "bi" : "id";
+          parts.push([kind, w]); i += w.length; continue;
+        }
+        const om = rest.match(/^[+\-*/%=<>!&|^~]+/);
+        if (om) { parts.push(["op", om[0]]); i += om[0].length; continue; }
+        parts.push(["t", rest[0]]); i += 1;
+      }
+      return { li, parts };
+    });
+  }, [code]);
+
+  const colorOf = {
+    kw: "oklch(0.78 0.16 290)", bi: "oklch(0.82 0.14 200)", str: "oklch(0.82 0.14 140)",
+    num: "oklch(0.82 0.14 60)", cmt: "var(--fg-3)", op: "oklch(0.80 0.02 265)",
+    id: "var(--fg-0)", t: "var(--fg-0)",
+  };
+
+  return (
+    <div style={{
+      background: "var(--bg-inset)", border: "1px solid var(--line-soft)",
+      borderRadius: "var(--r-md)", padding: padded ? "14px 14px 14px 0" : 0,
+      fontFamily: "var(--f-mono)", fontSize: small ? 12 : 13, lineHeight: 1.65,
+      overflow: "auto", position: "relative",
+    }}>
+      <pre style={{ margin: 0, display: "grid", gridTemplateColumns: "auto 1fr", gap: "0 14px" }}>
+        {tokens.map(({ li, parts }) => (
+          <React.Fragment key={li}>
+            <span style={{
+              userSelect: "none", textAlign: "right",
+              color: "var(--fg-3)", paddingLeft: 14, paddingRight: 4,
+              borderRight: "1px solid var(--line-soft)", minWidth: 24,
+            }}>{li + 1}</span>
+            <code style={{ whiteSpace: "pre" }}>
+              {parts.map(([k, v], idx) => <span key={idx} style={{ color: colorOf[k] }}>{v}</span>)}
+              {parts.length === 0 ? " " : null}
+            </code>
+          </React.Fragment>
+        ))}
+      </pre>
+    </div>
+  );
+};
+
+const Spinner = ({ size = 16 }) => {
+  const [deg, setDeg] = React.useState(0);
+  React.useEffect(() => {
+    const t = setInterval(() => setDeg(d => (d + 30) % 360), 83);
+    return () => clearInterval(t);
+  }, []);
+  return <Icon name="loader" size={size} stroke="currentColor" extraStyle={{ transform: `rotate(${deg}deg)` }} />;
+};
+
+Object.assign(window, { Icon, Tag, Btn, CodeBlock, Spinner });
+</script>
+
+<!-- ============ Sidebar ============ -->
+<script type="text/babel">
+const QuestionNavItem = ({ idx, q, isActive, isAnswered, isFlagged, type, onClick }) => {
+  const c = subjectColor(q.subject);
+  return (
+    <button onClick={onClick} style={{
+      display: "grid", gridTemplateColumns: "28px 1fr auto", alignItems: "center",
+      gap: 10, width: "100%", padding: "8px 10px",
+      border: "1px solid transparent", borderRadius: "var(--r-sm)",
+      background: isActive ? "var(--bg-3)" : "transparent",
+      borderColor: isActive ? "var(--line)" : "transparent",
+      color: "var(--fg-1)", textAlign: "left", transition: "background 120ms",
+    }}
+      onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = "var(--bg-2)"; }}
+      onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = "transparent"; }}
+    >
+      <span style={{
+        fontFamily: "var(--f-mono)", fontSize: 11, width: 28, textAlign: "center",
+        padding: "3px 0", borderRadius: 4,
+        background: isAnswered ? "color-mix(in oklch, var(--ok) 18%, transparent)" : "var(--bg-inset)",
+        border: `1px solid ${isAnswered ? "color-mix(in oklch, var(--ok) 35%, transparent)" : "var(--line-soft)"}`,
+        color: isAnswered ? "var(--ok)" : "var(--fg-2)",
+      }}>
+        {type === "code" ? `C${idx + 1}` : String(idx + 1).padStart(2, "0")}
+      </span>
+      <span style={{
+        fontSize: 12, color: isActive ? "var(--fg-0)" : "var(--fg-2)",
+        overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+      }}>
+        <span style={{
+          display: "inline-block", width: 6, height: 6, borderRadius: "50%",
+          background: c, marginRight: 6, verticalAlign: "middle",
+        }} />
+        {q.subject}
+      </span>
+      {isFlagged && <Icon name="flag" size={12} stroke="var(--warn)" />}
+    </button>
+  );
+};
+
+const Sidebar = ({ exam, activeIdx, answered, flagged, onSelect }) => {
+  const total = exam.mcq.length + exam.code.length;
+  const answeredCount = answered.filter(Boolean).length;
+  return (
+    <aside style={{
+      width: 280, background: "var(--bg-1)", borderRight: "1px solid var(--line)",
+      display: "flex", flexDirection: "column", height: "100vh", position: "sticky", top: 0,
+    }}>
+      <div style={{
+        padding: "16px 18px", borderBottom: "1px solid var(--line)",
+        display: "flex", alignItems: "center", gap: 10,
+      }}>
+        <div style={{
+          width: 30, height: 30, borderRadius: 8,
+          background: "linear-gradient(135deg, var(--accent), oklch(0.55 0.18 250))",
+          display: "grid", placeItems: "center",
+          boxShadow: "0 0 20px var(--accent-glow)", color: "white",
+        }}>
+          <Icon name="bolt" size={16} strokeWidth={2} />
+        </div>
+        <div style={{ lineHeight: 1.15 }}>
+          <div style={{ fontWeight: 600, color: "var(--fg-0)", fontSize: 14 }}>Pyxam</div>
+          <div style={{ fontSize: 10.5, color: "var(--fg-3)", letterSpacing: 0.6, textTransform: "uppercase", fontFamily: "var(--f-mono)" }}>Python Exam Platform</div>
+        </div>
+      </div>
+
+      <div style={{ padding: "14px 18px", borderBottom: "1px solid var(--line)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--fg-3)", marginBottom: 8, fontFamily: "var(--f-mono)", letterSpacing: 0.4, textTransform: "uppercase" }}>
+          <span>Progress</span>
+          <span>{answeredCount}/{total}</span>
+        </div>
+        <div style={{ height: 4, background: "var(--bg-inset)", borderRadius: 2, overflow: "hidden" }}>
+          <div style={{
+            height: "100%", width: `${(answeredCount / total) * 100}%`,
+            background: "linear-gradient(90deg, var(--accent), oklch(0.80 0.18 310))",
+            transition: "width 240ms ease", boxShadow: "0 0 8px var(--accent-glow)",
+          }} />
+        </div>
+      </div>
+
+      <div style={{ flex: 1, overflowY: "auto", padding: "12px 10px" }}>
+        <div style={{ fontSize: 11, color: "var(--fg-3)", padding: "6px 10px", fontFamily: "var(--f-mono)", letterSpacing: 0.6, textTransform: "uppercase", display: "flex", alignItems: "center", gap: 6 }}>
+          <Icon name="list" size={12} /> Multiple Choice · {exam.mcq.length}
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 2, marginBottom: 14 }}>
+          {exam.mcq.map((q, i) => (
+            <QuestionNavItem key={i} idx={i} q={q} type="mcq"
+              isActive={activeIdx === i} isAnswered={!!answered[i]} isFlagged={flagged[i]}
+              onClick={() => onSelect(i)} />
+          ))}
+        </div>
+        <div style={{ fontSize: 11, color: "var(--fg-3)", padding: "6px 10px", fontFamily: "var(--f-mono)", letterSpacing: 0.6, textTransform: "uppercase", display: "flex", alignItems: "center", gap: 6 }}>
+          <Icon name="code" size={12} /> Code · {exam.code.length}
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          {exam.code.map((q, i) => {
+            const flatIdx = exam.mcq.length + i;
+            return (
+              <QuestionNavItem key={i} idx={i} q={q} type="code"
+                isActive={activeIdx === flatIdx} isAnswered={!!answered[flatIdx]} isFlagged={flagged[flatIdx]}
+                onClick={() => onSelect(flatIdx)} />
+            );
+          })}
+        </div>
+      </div>
+
+      <div style={{ padding: "12px 18px", borderTop: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 8, fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--f-mono)" }}>
+        <span style={{ width: 6, height: 6, borderRadius: 3, background: "var(--ok)", boxShadow: "0 0 6px var(--ok)" }} />
+        SESSION LIVE · claude-sonnet-4-6
+      </div>
+    </aside>
+  );
+};
+
+Object.assign(window, { Sidebar });
+</script>
+
+<!-- ============ Header / Timer ============ -->
+<script type="text/babel">
+const TimerDisplay = ({ seconds, total }) => {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+  const pct = (seconds / total) * 100;
+  const critical = seconds < 600;
+  const warning = seconds < 1800 && !critical;
+  const color = critical ? "var(--err)" : warning ? "var(--warn)" : "var(--fg-0)";
+  return (
+    <div style={{
+      display: "flex", alignItems: "center", gap: 14, padding: "8px 16px",
+      background: "var(--bg-inset)",
+      border: `1px solid ${critical ? "color-mix(in oklch, var(--err) 50%, transparent)" : "var(--line)"}`,
+      borderRadius: "var(--r-md)",
+      boxShadow: critical ? "0 0 16px color-mix(in oklch, var(--err) 40%, transparent)" : "none",
+      transition: "all 200ms ease",
+    }}>
+      <div style={{ position: "relative", width: 32, height: 32 }}>
+        <svg viewBox="0 0 32 32" width={32} height={32} style={{ transform: "rotate(-90deg)" }}>
+          <circle cx="16" cy="16" r="13" fill="none" stroke="var(--line-soft)" strokeWidth="2" />
+          <circle cx="16" cy="16" r="13" fill="none" stroke={color} strokeWidth="2"
+            strokeDasharray={2 * Math.PI * 13}
+            strokeDashoffset={2 * Math.PI * 13 * (1 - pct / 100)}
+            strokeLinecap="round"
+            style={{ transition: "stroke-dashoffset 1s linear, stroke 200ms" }}
+          />
+        </svg>
+        <Icon name="clock" size={14} stroke={color} style={{ position: "absolute", inset: 0, margin: "auto" }} />
+      </div>
+      <div style={{ lineHeight: 1.1 }}>
+        <div style={{ fontSize: 10, color: "var(--fg-3)", letterSpacing: 0.8, textTransform: "uppercase", fontFamily: "var(--f-mono)" }}>Time remaining</div>
+        <div style={{ fontSize: 22, fontFamily: "var(--f-mono)", fontWeight: 500, color, fontVariantNumeric: "tabular-nums", letterSpacing: -0.5 }}>
+          {h}:{String(m).padStart(2, "0")}:{String(s).padStart(2, "0")}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Header = ({ seconds, totalSeconds, examTitle, generatedAt, onSubmit, onFlag, isFlagged, submitting }) => (
+  <header style={{
+    display: "flex", alignItems: "center", justifyContent: "space-between",
+    padding: "18px 32px", borderBottom: "1px solid var(--line)",
+    background: "color-mix(in oklch, var(--bg-0) 70%, transparent)",
+    backdropFilter: "blur(12px)", position: "sticky", top: 0, zIndex: 10, gap: 24,
+  }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+      <div>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 3 }}>
+          <Tag color="var(--accent)">● EXAM IN PROGRESS</Tag>
+          <span style={{ fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--f-mono)" }}>
+            generated {generatedAt}
+          </span>
+        </div>
+        <h1 style={{ margin: 0, fontSize: 17, fontWeight: 600, color: "var(--fg-0)", letterSpacing: -0.2 }}>
+          {examTitle}
+        </h1>
+      </div>
+    </div>
+    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <TimerDisplay seconds={seconds} total={totalSeconds} />
+      <Btn variant="secondary" size="md" icon="flag" onClick={onFlag}
+        style={{ color: isFlagged ? "var(--warn)" : undefined, borderColor: isFlagged ? "color-mix(in oklch, var(--warn) 50%, transparent)" : undefined }}>
+        {isFlagged ? "Flagged" : "Flag"}
+      </Btn>
+      <Btn variant="success" size="md" icon={submitting ? "loader" : "send"} onClick={onSubmit} disabled={submitting}>
+        {submitting ? "Grading…" : "Submit exam"}
+      </Btn>
+    </div>
+  </header>
+);
+
+Object.assign(window, { Header, TimerDisplay });
+</script>
+
+<!-- ============ Cards ============ -->
+<script type="text/babel">
+const MCQCard = ({ q, idx, total, answer, onAnswer }) => {
+  const c = subjectColor(q.subject);
+  const hasCode = q.code_snippet && q.code_snippet.trim();
+  return (
+    <article style={{
+      background: "var(--bg-1)", border: "1px solid var(--line)",
+      borderRadius: "var(--r-lg)", overflow: "hidden", boxShadow: "var(--shadow-1)",
+    }}>
+      <div style={{
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        padding: "14px 22px", borderBottom: "1px solid var(--line-soft)", background: "var(--bg-2)",
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span style={{ fontFamily: "var(--f-mono)", fontSize: 11, color: "var(--fg-2)", letterSpacing: 0.6, textTransform: "uppercase" }}>
+            Question {String(idx + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </span>
+          <span style={{ width: 1, height: 12, background: "var(--line)" }} />
+          <Tag color={c}>{q.subject}</Tag>
+        </div>
+        <span style={{ fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--f-mono)" }}>2 pts</span>
+      </div>
+      <div style={{ padding: "22px 26px 26px" }}>
+        <p style={{ margin: "0 0 18px", fontSize: 16, lineHeight: 1.55, color: "var(--fg-0)", fontWeight: 500 }}>
+          {q.question}
+        </p>
+        {hasCode && <div style={{ marginBottom: 22 }}><CodeBlock code={q.code_snippet} /></div>}
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {Object.entries(q.options).map(([key, val]) => {
+            const selected = answer === key;
+            return (
+              <button key={key} onClick={() => onAnswer(key)} style={{
+                display: "grid", gridTemplateColumns: "32px 1fr auto",
+                alignItems: "center", gap: 14, padding: "14px 16px",
+                background: selected ? "color-mix(in oklch, var(--accent) 12%, var(--bg-2))" : "var(--bg-2)",
+                border: `1px solid ${selected ? "var(--accent)" : "var(--line)"}`,
+                borderRadius: "var(--r-md)", color: "var(--fg-0)",
+                textAlign: "left", fontSize: 14, transition: "all 120ms ease",
+                boxShadow: selected ? "0 0 0 1px var(--accent), 0 0 16px var(--accent-glow)" : "none",
+                cursor: "pointer", fontFamily: "inherit",
+              }}
+                onMouseEnter={(e) => { if (!selected) { e.currentTarget.style.borderColor = "var(--line-strong)"; e.currentTarget.style.background = "var(--bg-3)"; } }}
+                onMouseLeave={(e) => { if (!selected) { e.currentTarget.style.borderColor = "var(--line)"; e.currentTarget.style.background = "var(--bg-2)"; } }}
+              >
+                <span style={{
+                  width: 28, height: 28, borderRadius: 8, display: "grid", placeItems: "center",
+                  fontFamily: "var(--f-mono)", fontSize: 13, fontWeight: 600,
+                  background: selected ? "var(--accent)" : "var(--bg-inset)",
+                  color: selected ? "white" : "var(--fg-2)",
+                  border: `1px solid ${selected ? "var(--accent)" : "var(--line-soft)"}`,
+                  transition: "all 120ms ease",
+                }}>{key}</span>
+                <span style={{ lineHeight: 1.45, fontFamily: /^[\[\{\(\-0-9'"]/.test(val) ? "var(--f-mono)" : "inherit" }}>
+                  {val}
+                </span>
+                {selected && (
+                  <span style={{ color: "var(--accent)", display: "flex", alignItems: "center", gap: 4, fontSize: 11, fontFamily: "var(--f-mono)", letterSpacing: 0.4 }}>
+                    <Icon name="check" size={12} /> SELECTED
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </article>
+  );
+};
+
+const CodeCard = ({ q, idx, answer, onAnswer }) => {
+  const c = subjectColor(q.subject);
+  const [focused, setFocused] = React.useState(false);
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const start = e.target.selectionStart;
+      const end = e.target.selectionEnd;
+      const newVal = answer.substring(0, start) + "    " + answer.substring(end);
+      onAnswer(newVal);
+      setTimeout(() => { e.target.selectionStart = e.target.selectionEnd = start + 4; }, 0);
+    }
+  };
+
+  const lineCount = (answer || "").split("\n").length;
+
+  return (
+    <article style={{
+      background: "var(--bg-1)", border: "1px solid var(--line)",
+      borderRadius: "var(--r-lg)", overflow: "hidden", boxShadow: "var(--shadow-1)",
+    }}>
+      <div style={{
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        padding: "14px 22px", borderBottom: "1px solid var(--line-soft)", background: "var(--bg-2)",
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span style={{ fontFamily: "var(--f-mono)", fontSize: 11, color: "var(--fg-2)", letterSpacing: 0.6, textTransform: "uppercase" }}>
+            Code · {String(idx + 1).padStart(2, "0")} / 06
+          </span>
+          <span style={{ width: 1, height: 12, background: "var(--line)" }} />
+          <Tag color={c}>{q.subject}</Tag>
+        </div>
+        <span style={{ fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--f-mono)" }}>0–10 pts</span>
+      </div>
+      <div style={{ padding: "22px 26px 26px" }}>
+        <p style={{ margin: "0 0 14px", fontSize: 16, color: "var(--fg-0)", fontWeight: 500 }}>{q.prompt}</p>
+        {q.setup_code && (
+          <div style={{ marginBottom: 14 }}>
+            <div style={{ marginBottom: 6, display: "flex", alignItems: "center", gap: 8 }}>
+              <span style={{ fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--f-mono)", letterSpacing: 0.5, textTransform: "uppercase" }}>Given</span>
+              <span style={{ flex: 1, height: 1, background: "var(--line-soft)" }} />
+            </div>
+            <pre style={{
+              margin: 0, padding: "10px 14px",
+              background: "var(--bg-inset)",
+              border: "1px solid var(--line)",
+              borderRadius: "var(--r-md)", fontFamily: "var(--f-mono)", fontSize: 13,
+              color: "var(--fg-1)", lineHeight: 1.55, overflow: "auto",
+            }}>{q.setup_code}</pre>
+          </div>
+        )}
+        <div style={{ marginBottom: 8, display: "flex", alignItems: "center", gap: 8 }}>
+          <span style={{ fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--f-mono)", letterSpacing: 0.5, textTransform: "uppercase" }}>Expected stdout</span>
+          <span style={{ flex: 1, height: 1, background: "var(--line-soft)" }} />
+        </div>
+        <pre style={{
+          margin: "0 0 22px", padding: "14px 16px",
+          background: "color-mix(in oklch, var(--info) 8%, var(--bg-inset))",
+          border: "1px dashed color-mix(in oklch, var(--info) 40%, transparent)",
+          borderRadius: "var(--r-md)", fontFamily: "var(--f-mono)", fontSize: 13,
+          color: "var(--info)", lineHeight: 1.55, overflow: "auto",
+        }}>{q.expected_output}</pre>
+        <div style={{
+          border: `1px solid ${focused ? "var(--accent)" : "var(--line)"}`,
+          borderRadius: "var(--r-md)", overflow: "hidden", background: "var(--bg-inset)",
+          transition: "border-color 120ms",
+          boxShadow: focused ? "0 0 0 1px var(--accent), 0 0 20px var(--accent-glow)" : "none",
+        }}>
+          <div style={{
+            display: "flex", alignItems: "center", justifyContent: "space-between",
+            padding: "8px 14px", borderBottom: "1px solid var(--line-soft)", background: "var(--bg-2)",
+            fontSize: 11, fontFamily: "var(--f-mono)", color: "var(--fg-3)",
+          }}>
+            <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <span style={{ display: "inline-flex", gap: 4 }}>
+                <span style={{ width: 8, height: 8, borderRadius: 4, background: "oklch(0.65 0.17 25)" }} />
+                <span style={{ width: 8, height: 8, borderRadius: 4, background: "oklch(0.80 0.15 80)" }} />
+                <span style={{ width: 8, height: 8, borderRadius: 4, background: "oklch(0.75 0.15 145)" }} />
+              </span>
+              answer.py
+            </span>
+            <span style={{ display: "flex", gap: 14 }}>
+              <span>Python 3.12</span>
+              <span>{lineCount} {lineCount === 1 ? "line" : "lines"}</span>
+              <span>UTF-8</span>
+            </span>
+          </div>
+          <textarea
+            value={answer || ""}
+            onChange={(e) => onAnswer(e.target.value)}
+            onKeyDown={handleKeyDown}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            placeholder={"# Write your Python code here.  Tab inserts 4 spaces.\n\nprint('hello world')"}
+            spellCheck={false}
+            style={{
+              width: "100%", minHeight: 200, resize: "vertical",
+              border: "none", outline: "none", padding: "16px 18px",
+              background: "transparent", color: "var(--fg-0)",
+              fontFamily: "var(--f-mono)", fontSize: 13, lineHeight: 1.65, tabSize: 4,
+            }}
+          />
+        </div>
+        <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 10, fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--f-mono)" }}>
+          <Icon name="sparkle" size={12} stroke="var(--accent)" />
+          Graded by Claude · matched against expected output · bonus for clean code
+        </div>
+      </div>
+    </article>
+  );
+};
+
+Object.assign(window, { MCQCard, CodeCard });
+</script>
+
+<!-- ============ Dashboard ============ -->
+<script type="text/babel">
+const Dashboard = ({ onGenerate, generating, historyData }) => {
+  const sessions = historyData?.sessions || [];
+  const stats = historyData?.stats || {};
+
+  const sessionsCount = stats.sessions_count ?? sessions.length;
+  const totalSeen = stats.total_questions_seen ?? 0;
+  const avgScore = stats.avg_score ?? null;
+  const masteryRate = stats.mastery_rate ?? 0;
+
+  return (
+    <div style={{ maxWidth: 1040, margin: "0 auto", padding: "48px 32px 80px" }}>
+      {/* hero */}
+      <div style={{
+        position: "relative", padding: "44px 44px 40px", borderRadius: "var(--r-xl)",
+        background: "linear-gradient(135deg, oklch(0.22 0.04 290) 0%, oklch(0.17 0.015 265) 60%)",
+        border: "1px solid var(--line)", overflow: "hidden", marginBottom: 40,
+      }}>
+        <div style={{
+          position: "absolute", top: -80, right: -80, width: 280, height: 280, borderRadius: "50%",
+          background: "radial-gradient(circle, var(--accent-glow), transparent 70%)", pointerEvents: "none",
+        }} />
+        <div style={{ position: "relative" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
+            <Tag color="var(--accent)">◐ Ready to begin</Tag>
+            <span style={{ fontSize: 12, color: "var(--fg-3)", fontFamily: "var(--f-mono)" }}>
+              20 MCQ + 6 code · 105 min · 100 pts
+            </span>
+          </div>
+          <h1 style={{ margin: "0 0 14px", fontSize: 38, fontWeight: 600, color: "var(--fg-0)", letterSpacing: -1, lineHeight: 1.1, maxWidth: 620 }}>
+            Your personalised Python exam is ready to generate.
+          </h1>
+          <p style={{ margin: "0 0 28px", fontSize: 15, color: "var(--fg-2)", maxWidth: 560, lineHeight: 1.6 }}>
+            Questions are drafted from your course notebooks covering control flow, data structures, NumPy, Pandas, Matplotlib and functions. Recently-mastered items are automatically excluded.
+          </p>
+          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+            <Btn variant="primary" size="lg" icon={generating ? "loader" : "sparkle"} onClick={onGenerate} disabled={generating}>
+              {generating ? "Generating exam…" : "Generate new exam"}
+            </Btn>
+          </div>
+        </div>
+      </div>
+
+      {/* stat cards */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14, marginBottom: 40 }}>
+        {[
+          { label: "Sessions", value: sessionsCount, icon: "history", sub: "last 10 kept" },
+          { label: "Questions seen", value: totalSeen, icon: "list", sub: "across all sessions" },
+          { label: "Average score", value: avgScore != null ? String(avgScore) : "—", suffix: avgScore != null ? "/100" : "", icon: "trophy", sub: "across graded sessions" },
+          { label: "Mastery rate", value: `${masteryRate}%`, icon: "zap", sub: "answered correctly" },
+        ].map((s, i) => (
+          <div key={i} style={{
+            padding: "18px 20px", background: "var(--bg-1)",
+            border: "1px solid var(--line)", borderRadius: "var(--r-lg)",
+          }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
+              <span style={{ fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--f-mono)", letterSpacing: 0.6, textTransform: "uppercase" }}>{s.label}</span>
+              <Icon name={s.icon} size={14} stroke="var(--fg-3)" />
+            </div>
+            <div style={{ fontSize: 28, fontWeight: 600, color: "var(--fg-0)", letterSpacing: -0.5, fontFamily: "var(--f-mono)", lineHeight: 1 }}>
+              {s.value}
+              {s.suffix && <span style={{ fontSize: 14, color: "var(--fg-3)", fontWeight: 400 }}>{s.suffix}</span>}
+            </div>
+            <div style={{ fontSize: 11, color: "var(--fg-3)", marginTop: 6 }}>{s.sub}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* recent sessions */}
+      {sessions.length > 0 && (
+        <section>
+          <h2 style={{ margin: "0 0 18px", fontSize: 18, fontWeight: 600, color: "var(--fg-0)" }}>Recent sessions</h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 14 }}>
+            {sessions.slice(-3).reverse().map((h, i) => {
+              const score = h.score;
+              const date = new Date(h.generated_at);
+              const dateStr = isNaN(date) ? h.generated_at : date.toLocaleString();
+              return (
+                <div key={i} style={{
+                  padding: "18px 20px", background: "var(--bg-1)", border: "1px solid var(--line)",
+                  borderRadius: "var(--r-lg)", display: "flex", flexDirection: "column", gap: 10,
+                }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontSize: 12, color: "var(--fg-3)", fontFamily: "var(--f-mono)" }}>{dateStr}</span>
+                    {score != null && (
+                      <Tag color={score >= 80 ? "var(--ok)" : score >= 60 ? "var(--warn)" : "var(--err)"}>
+                        {score >= 80 ? "PASS" : score >= 60 ? "NEAR" : "FAIL"}
+                      </Tag>
+                    )}
+                  </div>
+                  <div style={{ fontSize: 32, color: "var(--fg-0)", fontFamily: "var(--f-mono)", fontWeight: 600, letterSpacing: -1, lineHeight: 1 }}>
+                    {score != null ? <>{score}<span style={{ fontSize: 16, color: "var(--fg-3)", fontWeight: 400 }}>/100</span></> : <span style={{ fontSize: 18, color: "var(--fg-3)" }}>Not graded</span>}
+                  </div>
+                  <div style={{ fontSize: 12, color: "var(--fg-2)" }}>
+                    {h.mastered} of {h.total_questions} mastered
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {sessions.length === 0 && (
+        <div style={{
+          padding: "40px", textAlign: "center", background: "var(--bg-1)",
+          border: "1px dashed var(--line)", borderRadius: "var(--r-lg)",
+          color: "var(--fg-3)", fontSize: 14,
+        }}>
+          No sessions yet — generate your first exam to get started.
+        </div>
+      )}
+    </div>
+  );
+};
+
+Object.assign(window, { Dashboard });
+</script>
+
+<!-- ============ Results ============ -->
+<script type="text/babel">
+const ScoreRing = ({ score, size = 180 }) => {
+  const pct = score / 100;
+  const R = size / 2 - 10;
+  const C = 2 * Math.PI * R;
+  const color = score >= 80 ? "var(--ok)" : score >= 60 ? "var(--warn)" : "var(--err)";
+  return (
+    <div style={{ position: "relative", width: size, height: size }}>
+      <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }}>
+        <circle cx={size/2} cy={size/2} r={R} fill="none" stroke="var(--line)" strokeWidth="8" />
+        <circle cx={size/2} cy={size/2} r={R} fill="none" stroke={color} strokeWidth="8"
+          strokeDasharray={C} strokeDashoffset={C * (1 - pct)} strokeLinecap="round"
+          style={{ filter: `drop-shadow(0 0 8px ${color})`, transition: "stroke-dashoffset 800ms ease" }}
+        />
+      </svg>
+      <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", textAlign: "center" }}>
+        <div>
+          <div style={{ fontSize: 52, fontWeight: 600, fontFamily: "var(--f-mono)", color: "var(--fg-0)", letterSpacing: -2, lineHeight: 1 }}>{score}</div>
+          <div style={{ fontSize: 12, color: "var(--fg-3)", fontFamily: "var(--f-mono)", letterSpacing: 1, marginTop: 4 }}>/ 100</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Stat = ({ label, value, sub }) => (
+  <div>
+    <div style={{ fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--f-mono)", letterSpacing: 0.6, textTransform: "uppercase", marginBottom: 4 }}>{label}</div>
+    <div style={{ fontSize: 22, color: "var(--fg-0)", fontFamily: "var(--f-mono)", fontWeight: 600, lineHeight: 1, letterSpacing: -0.5 }}>{value}</div>
+    <div style={{ fontSize: 11, color: "var(--fg-3)", marginTop: 4 }}>{sub}</div>
+  </div>
+);
+
+const SectionHeader = ({ icon, title, subtitle }) => (
+  <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: 14 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <Icon name={icon} size={16} stroke="var(--fg-2)" />
+      <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: "var(--fg-0)" }}>{title}</h2>
+    </div>
+    <span style={{ fontSize: 12, color: "var(--fg-3)", fontFamily: "var(--f-mono)" }}>{subtitle}</span>
+  </div>
+);
+
+const OutputBox = ({ label, content, tone = "info" }) => {
+  const colors = { info: "var(--info)", ok: "var(--ok)", err: "var(--err)" };
+  const c = colors[tone];
+  return (
+    <div>
+      <div style={{ fontSize: 10.5, color: "var(--fg-3)", fontFamily: "var(--f-mono)", letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 6 }}>{label}</div>
+      <pre style={{
+        margin: 0, padding: "10px 12px",
+        background: `color-mix(in oklch, ${c} 8%, var(--bg-inset))`,
+        border: `1px solid color-mix(in oklch, ${c} 30%, transparent)`,
+        borderRadius: "var(--r-sm)", fontFamily: "var(--f-mono)", fontSize: 12,
+        color: c, lineHeight: 1.55, overflow: "auto", minHeight: 42,
+      }}>{content}</pre>
+    </div>
+  );
+};
+
+const ResultsView = ({ exam, results, onRetry, onBack }) => {
+  const mcqCorrect = results.mcq_results.filter(r => r.correct).length;
+  const codeTotal = results.code_results.reduce((a, r) => a + r.score, 0);
+  const verdict = results.score >= 80 ? { label: "Passed", color: "var(--ok)" }
+    : results.score >= 60 ? { label: "Almost there", color: "var(--warn)" }
+    : { label: "Needs work", color: "var(--err)" };
+
+  return (
+    <div style={{ maxWidth: 1040, margin: "0 auto", padding: "32px 32px 80px" }}>
+      {/* summary */}
+      <div style={{
+        display: "grid", gridTemplateColumns: "220px 1fr", gap: 40,
+        padding: "36px 40px",
+        background: "linear-gradient(135deg, oklch(0.22 0.04 290) 0%, oklch(0.17 0.015 265) 65%)",
+        border: "1px solid var(--line)", borderRadius: "var(--r-xl)", marginBottom: 32, alignItems: "center",
+      }}>
+        <ScoreRing score={results.score} />
+        <div>
+          <Tag color={verdict.color}>● {verdict.label.toUpperCase()}</Tag>
+          <h1 style={{ margin: "10px 0 8px", fontSize: 32, fontWeight: 600, color: "var(--fg-0)", letterSpacing: -0.7 }}>Exam graded.</h1>
+          <p style={{ margin: "0 0 22px", fontSize: 14, color: "var(--fg-2)", maxWidth: 460, lineHeight: 1.6 }}>
+            Claude evaluated your submission against the expected outputs and answer key. Mastered items won't appear in your next generated exam.
+          </p>
+          <div style={{ display: "flex", gap: 22, marginBottom: 22, flexWrap: "wrap" }}>
+            <Stat label="MCQ" value={`${mcqCorrect}/${exam.mcq.length}`} sub={`${mcqCorrect * 2} pts`} />
+            <Stat label="Code" value={`${codeTotal}/60`} sub={`${exam.code.length} problems`} />
+            <Stat label="Newly mastered" value={results.mcq_results.filter(r => r.correct).length + results.code_results.filter(r => r.score >= 8).length} sub="saved to history" />
+          </div>
+          <div style={{ display: "flex", gap: 10 }}>
+            <Btn variant="primary" size="md" icon="refresh" onClick={onRetry}>Generate new exam</Btn>
+            <Btn variant="secondary" size="md" icon="arrow_left" onClick={onBack}>Back to dashboard</Btn>
+          </div>
+        </div>
+      </div>
+
+      {/* MCQ breakdown */}
+      <section style={{ marginBottom: 32 }}>
+        <SectionHeader icon="list" title="Multiple choice" subtitle={`${mcqCorrect} correct of ${exam.mcq.length} · 2 pts each`} />
+        <div style={{
+          display: "grid", gridTemplateColumns: "repeat(10, 1fr)", gap: 6,
+          padding: 4, background: "var(--bg-1)", border: "1px solid var(--line)",
+          borderRadius: "var(--r-lg)", marginBottom: 16,
+        }}>
+          {results.mcq_results.map((r, i) => (
+            <div key={i} title={`Q${i+1}: ${r.correct ? "correct" : "wrong"}`} style={{
+              aspectRatio: "1", borderRadius: "var(--r-sm)",
+              background: r.correct ? "color-mix(in oklch, var(--ok) 18%, transparent)" : "color-mix(in oklch, var(--err) 18%, transparent)",
+              border: `1px solid ${r.correct ? "color-mix(in oklch, var(--ok) 45%, transparent)" : "color-mix(in oklch, var(--err) 45%, transparent)"}`,
+              display: "grid", placeItems: "center",
+              fontFamily: "var(--f-mono)", fontSize: 11, fontWeight: 600,
+              color: r.correct ? "var(--ok)" : "var(--err)",
+            }}>
+              {String(i + 1).padStart(2, "0")}
+            </div>
+          ))}
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {results.mcq_results.map((r, i) => {
+            if (r.correct) return null;
+            const q = exam.mcq[i];
+            return (
+              <div key={i} style={{
+                padding: "16px 20px", background: "var(--bg-1)",
+                border: "1px solid color-mix(in oklch, var(--err) 30%, var(--line))",
+                borderRadius: "var(--r-md)", display: "grid", gridTemplateColumns: "auto 1fr", gap: 16,
+              }}>
+                <div style={{
+                  width: 32, height: 32, borderRadius: 8,
+                  background: "color-mix(in oklch, var(--err) 20%, transparent)",
+                  display: "grid", placeItems: "center", color: "var(--err)",
+                }}>
+                  <Icon name="x" size={16} strokeWidth={2.5} />
+                </div>
+                <div>
+                  <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 4 }}>
+                    <span style={{ fontFamily: "var(--f-mono)", fontSize: 11, color: "var(--fg-3)" }}>Q{String(i+1).padStart(2,"0")}</span>
+                    <Tag color={subjectColor(q.subject)}>{q.subject}</Tag>
+                  </div>
+                  <p style={{ margin: "0 0 6px", fontSize: 14, color: "var(--fg-0)" }}>{q.question}</p>
+                  <p style={{ margin: 0, fontSize: 13, color: "var(--fg-2)", lineHeight: 1.5 }}>
+                    Correct answer: <span style={{ color: "var(--ok)", fontFamily: "var(--f-mono)", fontWeight: 600 }}>{r.correct_answer}</span>
+                    {r.explanation ? ` · ${r.explanation}` : ""}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Code breakdown */}
+      <section>
+        <SectionHeader icon="code" title="Code problems" subtitle={`${codeTotal} of 60 pts · 0–10 per problem`} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          {results.code_results.map((r, i) => {
+            const q = exam.code[i];
+            const great = r.score >= 8;
+            const partial = r.score >= 4 && r.score < 8;
+            const color = great ? "var(--ok)" : partial ? "var(--warn)" : "var(--err)";
+            const match = r.actual_output === q.expected_output;
+            return (
+              <div key={i} style={{ background: "var(--bg-1)", border: "1px solid var(--line)", borderRadius: "var(--r-lg)", overflow: "hidden" }}>
+                <div style={{
+                  display: "flex", justifyContent: "space-between", alignItems: "center",
+                  padding: "14px 20px", borderBottom: "1px solid var(--line-soft)", background: "var(--bg-2)",
+                }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <span style={{ fontFamily: "var(--f-mono)", fontSize: 11, color: "var(--fg-3)" }}>Code · {String(i+1).padStart(2,"0")}</span>
+                    <Tag color={subjectColor(q.subject)}>{q.subject}</Tag>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "var(--f-mono)", fontSize: 12, color, fontWeight: 600 }}>
+                    {great ? <Icon name="check" size={14} strokeWidth={2.5} /> : partial ? <Icon name="clock" size={14} /> : <Icon name="x" size={14} strokeWidth={2.5} />}
+                    {r.score}/10
+                  </div>
+                </div>
+                <div style={{ padding: "16px 20px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                  <OutputBox label="Expected" content={q.expected_output} tone="info" />
+                  <OutputBox label="Your output" content={r.actual_output} tone={match ? "ok" : "err"} />
+                </div>
+                <div style={{ padding: "12px 20px 16px", fontSize: 12.5, color: "var(--fg-1)", display: "flex", gap: 8, alignItems: "flex-start", lineHeight: 1.55 }}>
+                  <Icon name="sparkle" size={13} stroke="var(--accent)" />
+                  <span style={{ color: "var(--fg-2)" }}>
+                    <span style={{ color: "var(--accent)", fontFamily: "var(--f-mono)", fontSize: 10.5, letterSpacing: 0.5, textTransform: "uppercase", marginRight: 6 }}>Feedback</span>
+                    {r.explanation}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+};
+
+Object.assign(window, { ResultsView });
+</script>
+
+<!-- ============ App ============ -->
+<script type="text/babel">
+// ── Top bar (dashboard / results) ──
+const TopBar = ({ onScreenChange, screen }) => (
+  <header style={{
+    display: "flex", justifyContent: "space-between", alignItems: "center",
+    padding: "16px 32px", borderBottom: "1px solid var(--line)",
+    background: "color-mix(in oklch, var(--bg-0) 70%, transparent)",
+    backdropFilter: "blur(12px)", position: "sticky", top: 0, zIndex: 10,
+  }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <div style={{
+        width: 30, height: 30, borderRadius: 8,
+        background: "linear-gradient(135deg, var(--accent), oklch(0.55 0.18 250))",
+        display: "grid", placeItems: "center", color: "white",
+        boxShadow: "0 0 20px var(--accent-glow)",
+      }}>
+        <Icon name="bolt" size={16} strokeWidth={2} />
+      </div>
+      <div style={{ lineHeight: 1.15 }}>
+        <div style={{ fontWeight: 600, color: "var(--fg-0)", fontSize: 14 }}>Pyxam</div>
+        <div style={{ fontSize: 10.5, color: "var(--fg-3)", letterSpacing: 0.6, textTransform: "uppercase", fontFamily: "var(--f-mono)" }}>Python Exam Platform</div>
+      </div>
+    </div>
+    <nav style={{ display: "flex", gap: 4, padding: 4, background: "var(--bg-1)", border: "1px solid var(--line)", borderRadius: 999 }}>
+      {[
+        { k: "dashboard", label: "Dashboard", icon: "grid" },
+        { k: "exam", label: "Exam", icon: "book" },
+        { k: "results", label: "Results", icon: "chart" },
+      ].map(t => (
+        <button key={t.k} onClick={() => onScreenChange(t.k)} style={{
+          display: "flex", alignItems: "center", gap: 6,
+          padding: "6px 14px", borderRadius: 999, border: "none",
+          fontSize: 12, fontWeight: 500, fontFamily: "inherit",
+          background: screen === t.k ? "var(--bg-3)" : "transparent",
+          color: screen === t.k ? "var(--fg-0)" : "var(--fg-2)", cursor: "pointer",
+        }}>
+          <Icon name={t.icon} size={12} /> {t.label}
+        </button>
+      ))}
+    </nav>
+    <Btn variant="secondary" size="sm" icon="settings">Settings</Btn>
+  </header>
+);
+
+// ── Error banner ──
+const ErrorBanner = ({ message, onDismiss }) => (
+  <div style={{
+    display: "flex", alignItems: "center", gap: 12,
+    padding: "12px 20px", margin: "0 32px 24px",
+    background: "color-mix(in oklch, var(--err) 12%, var(--bg-1))",
+    border: "1px solid color-mix(in oklch, var(--err) 40%, transparent)",
+    borderRadius: "var(--r-md)", color: "var(--err)", fontSize: 13,
+  }}>
+    <Icon name="alert" size={16} />
+    <span style={{ flex: 1 }}>{message}</span>
+    <button onClick={onDismiss} style={{ background: "none", border: "none", color: "var(--err)", cursor: "pointer", padding: 0 }}>
+      <Icon name="x" size={14} />
+    </button>
+  </div>
+);
+
+// ── Full-screen loading overlay ──
+const LoadingOverlay = ({ message }) => (
+  <div style={{
+    position: "fixed", inset: 0, zIndex: 50,
+    background: "color-mix(in oklch, var(--bg-0) 88%, transparent)",
+    backdropFilter: "blur(6px)",
+    display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 20,
+  }}>
+    <div style={{
+      width: 60, height: 60, borderRadius: "var(--r-xl)",
+      background: "linear-gradient(135deg, var(--accent), oklch(0.55 0.18 250))",
+      display: "grid", placeItems: "center", color: "white",
+      boxShadow: "0 0 40px var(--accent-glow)",
+    }}>
+      <Icon name="bolt" size={28} strokeWidth={2} />
+    </div>
+    <div style={{ textAlign: "center" }}>
+      <div style={{ fontSize: 18, fontWeight: 600, color: "var(--fg-0)", marginBottom: 8 }}>{message}</div>
+      <div style={{ fontSize: 13, color: "var(--fg-3)", fontFamily: "var(--f-mono)" }}>
+        This may take up to 60 seconds…
+      </div>
+    </div>
+    <div style={{ display: "flex", gap: 6 }}>
+      {[0, 1, 2].map(i => {
+        const [on, setOn] = React.useState(i === 0);
+        React.useEffect(() => {
+          const t = setInterval(() => setOn(v => !v), 500);
+          const offset = setTimeout(() => {}, i * 167);
+          return () => { clearInterval(t); clearTimeout(offset); };
+        }, []);
+        return <span key={i} style={{
+          width: 8, height: 8, borderRadius: 4,
+          background: "var(--accent)", opacity: on ? 1 : 0.25, transition: "opacity 300ms",
+        }} />;
+      })}
+    </div>
+  </div>
+);
+
+// ── Main App ──
+const App = () => {
+  const [screen, setScreen] = React.useState("dashboard");
+  const [exam, setExam] = React.useState(null);
+  const [results, setResults] = React.useState(null);
+  const [activeIdx, setActiveIdx] = React.useState(0);
+  const [answers, setAnswers] = React.useState({});
+  const [flagged, setFlagged] = React.useState({});
+  const [seconds, setSeconds] = React.useState(105 * 60);
+  const [generating, setGenerating] = React.useState(false);
+  const [submitting, setSubmitting] = React.useState(false);
+  const [historyData, setHistoryData] = React.useState(null);
+  const [error, setError] = React.useState(null);
+  const generatedAt = React.useRef("—");
+
+  // Fetch history on mount
+  React.useEffect(() => {
+    fetch("/api/history")
+      .then(r => r.json())
+      .then(data => setHistoryData(data))
+      .catch(() => setHistoryData({ sessions: [], stats: {} }));
+  }, []);
+
+  // Countdown timer during exam
+  React.useEffect(() => {
+    if (screen !== "exam") return;
+    const t = setInterval(() => setSeconds(s => Math.max(0, s - 1)), 1000);
+    return () => clearInterval(t);
+  }, [screen]);
+
+  const totalQ = exam ? exam.mcq.length + exam.code.length : 0;
+
+  // Answered tracking
+  const answered = React.useMemo(() => {
+    if (!exam) return [];
+    const arr = [];
+    for (let i = 0; i < exam.mcq.length; i++) arr.push(answers[`m${i}`] != null);
+    for (let i = 0; i < exam.code.length; i++) arr.push((answers[`c${i}`] || "").trim().length > 0);
+    return arr;
+  }, [answers, exam]);
+
+  const setMcq = (i, v) => setAnswers(a => ({ ...a, [`m${i}`]: v }));
+  const setCode = (i, v) => setAnswers(a => ({ ...a, [`c${i}`]: v }));
+
+  // Generate exam
+  const handleGenerate = async () => {
+    setGenerating(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/generate", { method: "POST" });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.detail || `Server error ${res.status}`);
+      }
+      const examData = await res.json();
+      setExam(examData);
+      setAnswers({});
+      setFlagged({});
+      setActiveIdx(0);
+      setSeconds(105 * 60);
+      generatedAt.current = new Date().toLocaleTimeString();
+      setScreen("exam");
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setGenerating(false);
+    }
+  };
+
+  // Refresh history after returning to dashboard
+  const refreshHistory = () => {
+    fetch("/api/history")
+      .then(r => r.json())
+      .then(data => setHistoryData(data))
+      .catch(() => {});
+  };
+
+  // Submit exam for grading
+  const handleSubmit = async () => {
+    setSubmitting(true);
+    setError(null);
+    try {
+      const mcq_answers = {};
+      const code_answers = {};
+      for (let i = 0; i < exam.mcq.length; i++) {
+        if (answers[`m${i}`] != null) mcq_answers[String(i)] = answers[`m${i}`];
+      }
+      for (let i = 0; i < exam.code.length; i++) {
+        if ((answers[`c${i}`] || "").trim()) code_answers[String(i)] = answers[`c${i}`];
+      }
+      const res = await fetch("/api/evaluate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ exam, mcq_answers, code_answers }),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.detail || `Server error ${res.status}`);
+      }
+      const resultsData = await res.json();
+      setResults(resultsData);
+      setScreen("results");
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const go = (dir) => setActiveIdx(i => Math.max(0, Math.min(totalQ - 1, i + dir)));
+
+  // ── Dashboard ──
+  if (screen === "dashboard") {
+    return (
+      <div style={{ minHeight: "100vh", position: "relative", zIndex: 1 }}>
+        <TopBar onScreenChange={(s) => { if (s === "exam" && !exam) return; setScreen(s); }} screen={screen} />
+        {error && <ErrorBanner message={error} onDismiss={() => setError(null)} />}
+        <Dashboard onGenerate={handleGenerate} generating={generating} historyData={historyData} />
+        {generating && <LoadingOverlay message="Generating your exam with Claude…" />}
+      </div>
+    );
+  }
+
+  // ── Results ──
+  if (screen === "results" && results && exam) {
+    return (
+      <div style={{ minHeight: "100vh", position: "relative", zIndex: 1 }}>
+        <TopBar onScreenChange={(s) => {
+          if (s === "dashboard") { refreshHistory(); setScreen("dashboard"); }
+          else setScreen(s);
+        }} screen={screen} />
+        {error && <ErrorBanner message={error} onDismiss={() => setError(null)} />}
+        <ResultsView exam={exam} results={results}
+          onRetry={() => { refreshHistory(); setScreen("dashboard"); }}
+          onBack={() => { refreshHistory(); setScreen("dashboard"); }}
+        />
+      </div>
+    );
+  }
+
+  // ── Exam ──
+  if (screen === "exam" && exam) {
+    const renderActive = () => {
+      if (activeIdx < exam.mcq.length) {
+        const i = activeIdx;
+        return <MCQCard q={exam.mcq[i]} idx={i} total={exam.mcq.length} answer={answers[`m${i}`]} onAnswer={(v) => setMcq(i, v)} />;
+      } else {
+        const i = activeIdx - exam.mcq.length;
+        return <CodeCard q={exam.code[i]} idx={i} answer={answers[`c${i}`] || ""} onAnswer={(v) => setCode(i, v)} />;
+      }
+    };
+
+    return (
+      <div style={{ display: "grid", gridTemplateColumns: "280px 1fr", minHeight: "100vh", position: "relative", zIndex: 1 }}>
+        <Sidebar exam={exam} activeIdx={activeIdx} answered={answered} flagged={flagged} onSelect={setActiveIdx} />
+        <main style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+          <Header
+            seconds={seconds} totalSeconds={105 * 60}
+            examTitle="Python Exam · Pyxam"
+            generatedAt={generatedAt.current}
+            onSubmit={handleSubmit}
+            onFlag={() => setFlagged(f => ({ ...f, [activeIdx]: !f[activeIdx] }))}
+            isFlagged={flagged[activeIdx]}
+            submitting={submitting}
+          />
+          {error && (
+            <div style={{ padding: "0 48px" }}>
+              <ErrorBanner message={error} onDismiss={() => setError(null)} />
+            </div>
+          )}
+          <div style={{ flex: 1, padding: "32px 48px 140px", maxWidth: 960, width: "100%", margin: "0 auto" }}>
+            {renderActive()}
+          </div>
+
+          {/* floating nav footer */}
+          <div style={{
+            position: "sticky", bottom: 0, padding: "14px 48px",
+            borderTop: "1px solid var(--line)",
+            background: "color-mix(in oklch, var(--bg-0) 80%, transparent)",
+            backdropFilter: "blur(12px)",
+            display: "flex", justifyContent: "space-between", alignItems: "center", zIndex: 5,
+          }}>
+            <Btn variant="secondary" size="md" icon="arrow_left" onClick={() => go(-1)} disabled={activeIdx === 0}>Previous</Btn>
+            <div style={{ display: "flex", gap: 3, alignItems: "center", flex: 1, justifyContent: "center" }}>
+              {Array.from({ length: totalQ }).map((_, i) => (
+                <button key={i} onClick={() => setActiveIdx(i)} style={{
+                  width: i === activeIdx ? 18 : 6, height: 6, borderRadius: 3,
+                  background: i === activeIdx ? "var(--accent)"
+                    : answered[i] ? "color-mix(in oklch, var(--ok) 60%, transparent)" : "var(--line)",
+                  border: "none", cursor: "pointer", transition: "all 180ms ease", padding: 0,
+                  boxShadow: i === activeIdx ? "0 0 8px var(--accent-glow)" : "none",
+                }} />
+              ))}
+            </div>
+            <Btn variant="primary" size="md" iconRight="arrow_right" onClick={() => go(1)} disabled={activeIdx === totalQ - 1}>Next question</Btn>
+          </div>
+        </main>
+        {submitting && <LoadingOverlay message="Grading your exam with Claude…" />}
+      </div>
+    );
+  }
+
+  // ── Fallback: redirect to dashboard ──
+  React.useEffect(() => { setScreen("dashboard"); }, []);
+  return null;
+};
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+</script>
+</body>
+</html>
