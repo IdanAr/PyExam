@@ -3,7 +3,8 @@ import pytest
 from pathlib import Path
 from history import (
     load_history, save_exam_to_history, build_exclusion_list,
-    save_correct_answers, normalize_concept,
+    save_correct_answers, normalize_concept, build_mastered_concepts,
+    compute_difficulty_targets, compute_difficulty_distribution,
 )
 
 
@@ -387,6 +388,241 @@ def test_build_exclusion_list_mastered_deduped_across_sessions():
     result = build_exclusion_list(history, shuffle_factor=0.0)
     assert result.count("shared") == 1
     assert "other" in result
+
+
+# ---------------------------------------------------------------------------
+# normalize_concept tests
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Task 5: concept slug storage tests
+# ---------------------------------------------------------------------------
+
+def test_save_exam_stores_concepts(tmp_path):
+    p = tmp_path / "history.json"
+    exam = {
+        "mcq": [{
+            "subject": "Data Structures",
+            "concept": "list-append-vs-extend",
+            "question": "Q?", "code_snippet": "",
+            "options": {"A": "a", "B": "b", "C": "c", "D": "d"}, "correct": "A",
+        }],
+        "code": [{
+            "subject": "Pandas A",
+            "concept": "dataframe-computed-column",
+            "prompt": "Create a computed column:",
+            "setup_code": "", "expected_output": "10", "solution_code": "print(10)",
+        }],
+    }
+    save_exam_to_history(exam, p)
+    history = load_history(p)
+    slugs = [c["slug"] for c in history[0]["concepts"]]
+    subjects = [c["subject"] for c in history[0]["concepts"]]
+    assert "list-append-vs-extend" in slugs
+    assert "dataframe-computed-column" in slugs
+    assert "Data Structures" in subjects
+    assert "Pandas A" in subjects
+
+
+def test_save_exam_normalizes_concept_slugs_across_sessions(tmp_path):
+    p = tmp_path / "history.json"
+    exam1 = {
+        "mcq": [{
+            "subject": "Data Structures", "concept": "list-append-vs-extend",
+            "question": "Q1?", "code_snippet": "",
+            "options": {"A": "a", "B": "b", "C": "c", "D": "d"}, "correct": "A",
+        }],
+        "code": [],
+    }
+    exam2 = {
+        "mcq": [{
+            "subject": "Data Structures", "concept": "List Append vs Extend",
+            "question": "Q2?", "code_snippet": "",
+            "options": {"A": "a", "B": "b", "C": "c", "D": "d"}, "correct": "A",
+        }],
+        "code": [],
+    }
+    save_exam_to_history(exam1, p)
+    save_exam_to_history(exam2, p)
+    history = load_history(p)
+    slugs_session2 = [c["slug"] for c in history[1]["concepts"]]
+    assert slugs_session2 == ["list-append-vs-extend"]
+
+
+def test_save_exam_skips_questions_without_concept(tmp_path):
+    p = tmp_path / "history.json"
+    exam = {
+        "mcq": [{
+            "subject": "Data Structures", "question": "Q?", "code_snippet": "",
+            "options": {"A": "a", "B": "b", "C": "c", "D": "d"}, "correct": "A",
+        }],
+        "code": [],
+    }
+    save_exam_to_history(exam, p)
+    history = load_history(p)
+    assert history[0]["concepts"] == []
+
+
+def test_save_correct_answers_stores_mastered_concepts(tmp_path):
+    p = tmp_path / "history.json"
+    exam = {
+        "mcq": [{
+            "subject": "Data Structures", "concept": "list-append-vs-extend",
+            "question": "Q?", "code_snippet": "",
+            "options": {"A": "a", "B": "b", "C": "c", "D": "d"}, "correct": "A",
+        }],
+        "code": [{
+            "subject": "Pandas A", "concept": "dataframe-computed-column",
+            "prompt": "Create a computed column:",
+            "setup_code": "", "expected_output": "10", "solution_code": "print(10)",
+        }],
+    }
+    save_exam_to_history(exam, p)
+    save_correct_answers(exam, [_make_mcq_result(True)], [_make_code_result(9)], p)
+    history = load_history(p)
+    mc = history[-1]["mastered_concepts"]
+    slugs = [c["slug"] for c in mc]
+    assert "list-append-vs-extend" in slugs
+    assert "dataframe-computed-column" in slugs
+
+
+def test_save_correct_answers_excludes_wrong_concepts(tmp_path):
+    p = tmp_path / "history.json"
+    exam = {
+        "mcq": [{
+            "subject": "Data Structures", "concept": "set-uniqueness",
+            "question": "Q?", "code_snippet": "",
+            "options": {"A": "a", "B": "b", "C": "c", "D": "d"}, "correct": "A",
+        }],
+        "code": [],
+    }
+    save_exam_to_history(exam, p)
+    save_correct_answers(exam, [_make_mcq_result(False)], [], p)
+    history = load_history(p)
+    assert history[-1]["mastered_concepts"] == []
+
+
+# ---------------------------------------------------------------------------
+# Task 6: build_mastered_concepts tests
+# ---------------------------------------------------------------------------
+
+def test_build_mastered_concepts_empty_history():
+    assert build_mastered_concepts([]) == []
+
+
+def test_build_mastered_concepts_returns_slugs_as_strings():
+    history = [{
+        "mastered_concepts": [
+            {"slug": "list-append-vs-extend", "subject": "Data Structures"},
+            {"slug": "dict-pop-return", "subject": "Data Structures"},
+        ]
+    }]
+    result = build_mastered_concepts(history)
+    assert "list-append-vs-extend" in result
+    assert "dict-pop-return" in result
+
+
+def test_build_mastered_concepts_deduplicates_across_sessions():
+    history = [
+        {"mastered_concepts": [{"slug": "list-append-vs-extend", "subject": "DS"}]},
+        {"mastered_concepts": [{"slug": "list-append-vs-extend", "subject": "DS"}]},
+    ]
+    result = build_mastered_concepts(history)
+    assert result.count("list-append-vs-extend") == 1
+
+
+def test_build_mastered_concepts_handles_missing_field():
+    history = [{"questions": ["q1"], "mastered": ["q1"]}]
+    assert build_mastered_concepts(history) == []
+
+
+# ---------------------------------------------------------------------------
+# Task 7: compute_difficulty_targets and compute_difficulty_distribution tests
+# ---------------------------------------------------------------------------
+
+_TOPICS = [
+    "Variables & Data Types", "Data Structures", "Control Flow",
+    "Pandas A", "Pandas B", "Matplotlib",
+]
+
+
+def test_compute_difficulty_targets_empty_history_all_easy_medium():
+    result = compute_difficulty_targets([])
+    for topic in _TOPICS:
+        assert result[topic] == "easy and medium"
+
+
+def test_compute_difficulty_targets_low_mastery_returns_easy_medium():
+    history = [{
+        "concepts": [
+            {"slug": "c1", "subject": "Data Structures"},
+            {"slug": "c2", "subject": "Data Structures"},
+            {"slug": "c3", "subject": "Data Structures"},
+        ],
+        "mastered_concepts": [{"slug": "c1", "subject": "Data Structures"}],
+    }]
+    result = compute_difficulty_targets(history)
+    assert result["Data Structures"] == "easy and medium"  # 1/3 = 33%
+
+
+def test_compute_difficulty_targets_medium_mastery_returns_medium_hard():
+    history = [{
+        "concepts": [
+            {"slug": "c1", "subject": "Control Flow"},
+            {"slug": "c2", "subject": "Control Flow"},
+        ],
+        "mastered_concepts": [{"slug": "c1", "subject": "Control Flow"}],
+    }]
+    result = compute_difficulty_targets(history)
+    assert result["Control Flow"] == "medium and hard"  # 1/2 = 50%
+
+
+def test_compute_difficulty_targets_high_mastery_returns_hard_only():
+    concepts = [{"slug": f"c{i}", "subject": "Pandas A"} for i in range(3)]
+    history = [{"concepts": concepts, "mastered_concepts": concepts}]
+    result = compute_difficulty_targets(history)
+    assert result["Pandas A"] == "hard only"  # 3/3 = 100%
+
+
+def test_compute_difficulty_targets_untested_topic_defaults_easy_medium():
+    history = [{
+        "concepts": [{"slug": "c1", "subject": "Data Structures"}],
+        "mastered_concepts": [{"slug": "c1", "subject": "Data Structures"}],
+    }]
+    result = compute_difficulty_targets(history)
+    assert result["Matplotlib"] == "easy and medium"
+
+
+def test_compute_difficulty_distribution_no_history():
+    assert compute_difficulty_distribution([]) == (6, 10, 4)
+
+
+def test_compute_difficulty_distribution_low_mastery():
+    seen = [{"slug": f"c{i}", "subject": "Data Structures"} for i in range(10)]
+    mastered = [{"slug": "c0", "subject": "Data Structures"}]  # 10%
+    history = [{"concepts": seen, "mastered_concepts": mastered}]
+    assert compute_difficulty_distribution(history) == (6, 10, 4)
+
+
+def test_compute_difficulty_distribution_medium_mastery():
+    seen = [{"slug": f"c{i}", "subject": "Data Structures"} for i in range(10)]
+    mastered = [{"slug": f"c{i}", "subject": "Data Structures"} for i in range(5)]  # 50%
+    history = [{"concepts": seen, "mastered_concepts": mastered}]
+    assert compute_difficulty_distribution(history) == (4, 9, 7)
+
+
+def test_compute_difficulty_distribution_high_mastery():
+    seen = [{"slug": f"c{i}", "subject": "Pandas A"} for i in range(10)]
+    mastered = [{"slug": f"c{i}", "subject": "Pandas A"} for i in range(7)]  # 70%
+    history = [{"concepts": seen, "mastered_concepts": mastered}]
+    assert compute_difficulty_distribution(history) == (2, 8, 10)
+
+
+def test_compute_difficulty_distribution_very_high_mastery():
+    seen = [{"slug": f"c{i}", "subject": "Control Flow"} for i in range(10)]
+    mastered = [{"slug": f"c{i}", "subject": "Control Flow"} for i in range(9)]  # 90%
+    history = [{"concepts": seen, "mastered_concepts": mastered}]
+    assert compute_difficulty_distribution(history) == (0, 5, 15)
 
 
 # ---------------------------------------------------------------------------
