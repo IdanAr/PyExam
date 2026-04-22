@@ -398,3 +398,75 @@ def test_generate_exam_rejects_empty_option_text():
     with pytest.raises(ValueError):
         generate_exam("text", client)
     assert client.messages.create.call_count == 2
+
+
+def _make_exam_with_concepts():
+    """Like _make_mock_exam but with concept fields on every question."""
+    exam = _make_mock_exam()
+    for i, q in enumerate(exam["mcq"]):
+        q["concept"] = f"test-concept-mcq-{i}"
+    for i, q in enumerate(exam["code"]):
+        q["concept"] = f"test-concept-code-{i}"
+    return exam
+
+
+def test_generate_exam_injects_mastered_concepts_section():
+    history = [{
+        "questions": [], "mastered": [],
+        "concepts": [{"slug": "list-append-vs-extend", "subject": "Data Structures"}],
+        "mastered_concepts": [{"slug": "list-append-vs-extend", "subject": "Data Structures"}],
+    }]
+    captured = []
+    client = MagicMock()
+    response = MagicMock()
+    response.content = [MagicMock(text=json.dumps(_make_exam_with_concepts()))]
+
+    def capture(**kwargs):
+        captured.append(kwargs["messages"][0]["content"])
+        return response
+
+    client.messages.create.side_effect = capture
+    generate_exam("text", client, history)
+    content = captured[0]
+    assert "MASTERED CONCEPTS" in content
+    assert "- list-append-vs-extend" in content
+
+
+def test_generate_exam_injects_difficulty_targets_section():
+    concepts = [{"slug": f"c{i}", "subject": "Data Structures"} for i in range(3)]
+    history = [{"questions": [], "mastered": [], "concepts": concepts, "mastered_concepts": concepts}]
+    captured = []
+    client = MagicMock()
+    response = MagicMock()
+    response.content = [MagicMock(text=json.dumps(_make_exam_with_concepts()))]
+
+    def capture(**kwargs):
+        captured.append(kwargs["messages"][0]["content"])
+        return response
+
+    client.messages.create.side_effect = capture
+    generate_exam("text", client, history)
+    content = captured[0]
+    assert "DIFFICULTY TARGETS" in content
+    assert "Data Structures: hard only" in content
+
+
+def test_generate_exam_injects_difficulty_distribution_section():
+    seen = [{"slug": f"c{i}", "subject": "Pandas A"} for i in range(10)]
+    mastered = [{"slug": f"c{i}", "subject": "Pandas A"} for i in range(9)]  # 90% → (0,5,15)
+    history = [{"questions": [], "mastered": [], "concepts": seen, "mastered_concepts": mastered}]
+    captured = []
+    client = MagicMock()
+    response = MagicMock()
+    response.content = [MagicMock(text=json.dumps(_make_exam_with_concepts()))]
+
+    def capture(**kwargs):
+        captured.append(kwargs["messages"][0]["content"])
+        return response
+
+    client.messages.create.side_effect = capture
+    generate_exam("text", client, history)
+    content = captured[0]
+    assert "DIFFICULTY DISTRIBUTION" in content
+    assert "Easy: 0" in content
+    assert "Hard: 15" in content

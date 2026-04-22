@@ -2,7 +2,12 @@ import json
 from pathlib import Path
 import anthropic
 from evaluator import run_code
-from history import build_exclusion_list
+from history import (
+    build_exclusion_list,
+    build_mastered_concepts,
+    compute_difficulty_targets,
+    compute_difficulty_distribution,
+)
 
 SUBJECTS_DIR = Path(__file__).parent / "Subjects"
 
@@ -170,7 +175,7 @@ Theory question examples (no code snippet):
 VARIETY RULES:
 - Each question tests a DIFFERENT specific concept, function, or scenario
 - Do NOT generate two questions testing the same method or operator
-- Vary difficulty: 6 easy, 10 medium, 4 hard
+- Difficulty distribution and per-topic targets are injected at runtime in the sections below.
 
 For MCQ questions involving code (output prediction, error detection):
 - Put code in "code_snippet" (use \\n for newlines)
@@ -182,6 +187,7 @@ Return ONLY valid JSON — no markdown fences, no extra text — in this exact s
   "mcq": [
     {
       "subject": "<subject name>",
+      "concept": "<hyphenated-slug naming the single specific concept tested, e.g. list-append-vs-extend>",
       "question": "<question text>",
       "code_snippet": "<Python code to display using \\n for newlines, or empty string>",
       "options": {"A": "...", "B": "...", "C": "...", "D": "..."},
@@ -191,6 +197,7 @@ Return ONLY valid JSON — no markdown fences, no extra text — in this exact s
   "code": [
     {
       "subject": "<subject name>",
+      "concept": "<hyphenated-slug naming the single specific concept tested, e.g. dataframe-groupby-mean>",
       "prompt": "<one clear task sentence referencing the exact variables/columns in setup_code>",
       "setup_code": "<imports + DataFrame/data definition, or empty string for non-Pandas/Matplotlib>",
       "expected_output": "<exact string the code should print, without trailing newline>",
@@ -268,16 +275,37 @@ def generate_exam(
 
     Retries once on malformed JSON. Raises ValueError after two failures.
     """
-    exclusion_section = ""
+    history_section = ""
     if history:
         exclusions = build_exclusion_list(history)
         if exclusions:
             exclusion_lines = "\n".join(f"- {q}" for q in exclusions)
-            exclusion_section = (
+            history_section += (
                 "\nMASTERED QUESTIONS — do not repeat these or very close variants.\n"
                 "You MAY revisit the same topics from a different angle:\n"
                 f"{exclusion_lines}\n"
             )
+
+        mastered_concepts = build_mastered_concepts(history)
+        if mastered_concepts:
+            concept_lines = "\n".join(f"- {c}" for c in mastered_concepts)
+            history_section += (
+                "\nMASTERED CONCEPTS — do not generate questions for any of these:\n"
+                f"{concept_lines}\n"
+            )
+
+        targets = compute_difficulty_targets(history)
+        target_lines = "\n".join(f"- {topic}: {level}" for topic, level in targets.items())
+        history_section += (
+            "\nDIFFICULTY TARGETS — use the specified level for each topic:\n"
+            f"{target_lines}\n"
+        )
+
+        easy, medium, hard = compute_difficulty_distribution(history)
+        history_section += (
+            f"\nDIFFICULTY DISTRIBUTION — for this session's 20 MCQs:\n"
+            f"- Easy: {easy}, Medium: {medium}, Hard: {hard}\n"
+        )
 
     for _ in range(2):
         response = client.messages.create(
@@ -285,7 +313,7 @@ def generate_exam(
             max_tokens=8000,
             messages=[{
                 "role": "user",
-                "content": _GENERATION_PROMPT + exclusion_section + "\nCourse material:\n" + notebook_text,
+                "content": _GENERATION_PROMPT + history_section + "\nCourse material:\n" + notebook_text,
             }],
         )
         text = response.content[0].text.strip()
