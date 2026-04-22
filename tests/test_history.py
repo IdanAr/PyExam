@@ -1,7 +1,10 @@
 import json
 import pytest
 from pathlib import Path
-from history import load_history, save_exam_to_history, build_exclusion_list, save_correct_answers
+from history import (
+    load_history, save_exam_to_history, build_exclusion_list,
+    save_correct_answers, normalize_concept,
+)
 
 
 def _make_exam(mcq_questions=None, code_outputs=None, code_snippets=None):
@@ -384,3 +387,43 @@ def test_build_exclusion_list_mastered_deduped_across_sessions():
     result = build_exclusion_list(history, shuffle_factor=0.0)
     assert result.count("shared") == 1
     assert "other" in result
+
+
+# ---------------------------------------------------------------------------
+# normalize_concept tests
+# ---------------------------------------------------------------------------
+
+def test_normalize_concept_lowercases_and_hyphenates():
+    known: set[str] = set()
+    result = normalize_concept("List Append vs Extend", known)
+    assert result == "list-append-vs-extend"
+    assert "list-append-vs-extend" in known
+
+
+def test_normalize_concept_replaces_underscores():
+    known: set[str] = set()
+    result = normalize_concept("dict_pop_return", known)
+    assert result == "dict-pop-return"
+
+
+def test_normalize_concept_matches_close_existing_slug():
+    known = {"list-append-vs-extend"}
+    result = normalize_concept("list append vs extend", known)
+    assert result == "list-append-vs-extend"
+    assert len(known) == 1  # no new entry added
+
+
+def test_normalize_concept_adds_new_when_no_match():
+    known: set[str] = {"dataframe-groupby-mean"}
+    result = normalize_concept("set-uniqueness", known)
+    assert result == "set-uniqueness"
+    assert "set-uniqueness" in known
+    assert len(known) == 2
+
+
+def test_normalize_concept_dissimilar_tag_treated_as_new():
+    known = {"list-append-vs-extend"}
+    result = normalize_concept("dict-pop-return", known)
+    assert result == "dict-pop-return"
+    assert "dict-pop-return" in known
+    assert "list-append-vs-extend" in known

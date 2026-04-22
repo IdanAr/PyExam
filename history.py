@@ -1,3 +1,4 @@
+import difflib
 import json
 import random
 import time
@@ -6,6 +7,19 @@ from pathlib import Path
 
 HISTORY_PATH = Path(__file__).parent / "question_history.json"
 MAX_HISTORY = 10
+
+
+def normalize_concept(tag: str, known_concepts: set[str], threshold: float = 0.8) -> str:
+    """Normalize a concept slug and resolve it to the nearest canonical form if close enough.
+
+    Mutates known_concepts by adding the normalized tag when no match is found.
+    """
+    normalized = tag.lower().strip().replace(" ", "-").replace("_", "-")
+    matches = difflib.get_close_matches(normalized, known_concepts, n=1, cutoff=threshold)
+    if matches:
+        return matches[0]
+    known_concepts.add(normalized)
+    return normalized
 
 
 def load_history(path: Path = HISTORY_PATH) -> list[dict]:
