@@ -215,6 +215,8 @@ def _fix_mcq_code_answers(mcq_list: list[dict]) -> None:
             continue
 
         actual = output
+        if not actual:          # snippet ran but produced no output — skip
+            continue
         correct_letter = q.get("correct", "A")
 
         if q["options"].get(correct_letter, "").strip() == actual:

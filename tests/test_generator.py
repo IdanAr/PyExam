@@ -187,6 +187,35 @@ class TestFixMcqCodeAnswers:
         _fix_mcq_code_answers([q])
         assert q["correct"] == "A"  # unchanged
 
+    def test_skips_when_snippet_produces_no_output(self):
+        """A snippet that runs successfully but prints nothing must not modify the question."""
+        q = {
+            "subject": "Variables",
+            "question": "What does this evaluate to?",
+            "code_snippet": "x = 2 + 2",  # no print()
+            "options": {"A": "4", "B": "2", "C": "None", "D": "Error"},
+            "correct": "A",
+        }
+        original_options = q["options"].copy()
+        _fix_mcq_code_answers([q])
+        assert q["correct"] == "A"
+        assert q["options"] == original_options
+
+    def test_skips_when_snippet_produces_only_whitespace(self):
+        """run_code strips output, so a snippet printing only spaces produces '' and must be skipped."""
+        q = {
+            "subject": "Variables",
+            "question": "What does this print?",
+            "code_snippet": "print('   ')",
+            "options": {"A": "4", "B": "   ", "C": "None", "D": "Error"},
+            "correct": "A",
+        }
+        original_options = q["options"].copy()
+        original_correct = q["correct"]
+        _fix_mcq_code_answers([q])
+        assert q["correct"] == original_correct
+        assert q["options"] == original_options
+
 
 class TestFixCodeExpectedOutputs:
     def test_expected_output_overwritten_when_solution_differs(self):
