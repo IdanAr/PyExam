@@ -344,7 +344,10 @@ def test_generate_exam_empty_history_no_exclusions():
 
 def test_generate_exam_injects_exclusions_when_history_provided():
     history = [
-        {"questions": ["What does list.append return?", "Hello World"]}
+        {
+            "questions": ["What does list.append return?", "Hello World"],
+            "mastered": ["What does list.append return?", "Hello World"],
+        }
     ]
     captured_content = []
 
@@ -362,12 +365,12 @@ def test_generate_exam_injects_exclusions_when_history_provided():
 
     assert len(captured_content) == 1
     content = captured_content[0]
-    assert "RECENTLY USED QUESTIONS" in content
+    assert "MASTERED QUESTIONS" in content
     # Verify bullet format
     assert "- What does list.append return?" in content
     assert "- Hello World" in content
     # Verify exclusions appear before course material
-    exclusion_pos = content.index("RECENTLY USED QUESTIONS")
+    exclusion_pos = content.index("MASTERED QUESTIONS")
     course_pos = content.index("Course material:")
     assert exclusion_pos < course_pos
 

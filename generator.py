@@ -274,7 +274,7 @@ def generate_exam(
         if exclusions:
             exclusion_lines = "\n".join(f"- {q}" for q in exclusions)
             exclusion_section = (
-                "\nRECENTLY USED QUESTIONS — do not repeat these or very close variants.\n"
+                "\nMASTERED QUESTIONS — do not repeat these or very close variants.\n"
                 "You MAY revisit the same topics from a different angle:\n"
                 f"{exclusion_lines}\n"
             )
