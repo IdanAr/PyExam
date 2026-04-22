@@ -59,6 +59,18 @@ def _make_client(response_text):
     return client
 
 
+def _make_exam_with_empty_correct():
+    exam = _make_mock_exam()
+    exam["mcq"][0]["correct"] = ""
+    return exam
+
+
+def _make_exam_with_empty_option():
+    exam = _make_mock_exam()
+    exam["mcq"][0]["options"]["A"] = ""
+    return exam
+
+
 def test_generate_exam_returns_correct_counts():
     client = _make_client(json.dumps(_make_mock_exam()))
     result = generate_exam("notebook text", client)
@@ -367,3 +379,19 @@ def test_generate_exam_no_history_unchanged():
     assert len(result["code"]) == 6
     call_content = client.messages.create.call_args[1]["messages"][0]["content"]
     assert "RECENTLY USED QUESTIONS" not in call_content
+
+
+def test_generate_exam_rejects_empty_correct_field():
+    """If Claude returns correct='' on any MCQ, treat as malformed and raise ValueError."""
+    client = _make_client(json.dumps(_make_exam_with_empty_correct()))
+    with pytest.raises(ValueError):
+        generate_exam("text", client)
+    assert client.messages.create.call_count == 2
+
+
+def test_generate_exam_rejects_empty_option_text():
+    """If Claude returns an option with empty text on any MCQ, treat as malformed and raise ValueError."""
+    client = _make_client(json.dumps(_make_exam_with_empty_option()))
+    with pytest.raises(ValueError):
+        generate_exam("text", client)
+    assert client.messages.create.call_count == 2

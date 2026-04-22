@@ -247,6 +247,18 @@ def _fix_code_expected_outputs(code_list: list[dict]) -> None:
             q["expected_output"] = output
 
 
+def _validate_mcq_structure(mcq_list: list[dict]) -> bool:
+    """Return False if any MCQ has an invalid correct letter or an empty option text."""
+    valid_letters = {"A", "B", "C", "D"}
+    for q in mcq_list:
+        if q.get("correct") not in valid_letters:
+            return False
+        options = q.get("options", {})
+        if not all(options.get(letter, "").strip() for letter in valid_letters):
+            return False
+    return True
+
+
 def generate_exam(
     notebook_text: str,
     client: anthropic.Anthropic,
@@ -283,6 +295,8 @@ def generate_exam(
         try:
             exam = json.loads(text)
             if len(exam.get("mcq", [])) == 20 and len(exam.get("code", [])) == 6:
+                if not _validate_mcq_structure(exam["mcq"]):
+                    continue
                 _fix_mcq_code_answers(exam["mcq"])
                 _fix_code_expected_outputs(exam["code"])
                 return exam
