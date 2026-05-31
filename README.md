@@ -252,7 +252,7 @@ Contributions are **welcome**! Please fork the repo, create a feature branch, an
 
 ## License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+No license.
 
 ---
 <br></br>
