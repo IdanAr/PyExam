@@ -1,0 +1,11 @@
+Viola: 
+
+cd "C:\Users\idan\Desktop\Idan\Personal\Claude\CoWork\Python Exam Prep" && voila exam.ipynb
+
+
+Pyxam (Claude Design) - New:
+
+cd "C:\Users\idan\Desktop\Idan\Personal\Claude\CoWork\Python Exam Prep"
+uvicorn server:app --reload
+
+http://localhost:8000

@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(python3 -c ' *)",
+      "Bash(pip install *)",
+      "Bash(python -m pytest tests/test_server.py -v)",
+      "Bash(python -m pytest tests/ -v --ignore=tests/test_server.py)",
+      "Bash(ls -d .worktrees)",
+      "Bash(ls -d worktrees)",
+      "Bash(grep -i \"worktree.*director\" CLAUDE.md)",
+      "Bash(python -m pytest tests/ -v --tb=short)",
+      "Bash(python -m pytest tests/test_generator.py::TestFixMcqCodeAnswers -v)",
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(python -m pytest tests/test_generator.py::TestFixCodeExpectedOutputs -v)",
+      "Bash(python -m pytest tests/test_generator.py::test_generate_exam_calls_both_fixers -v)",
+      "Bash(python3 -c \"import json; json.loads\\('{} extra'\\)\")",
+      "Bash(python -m pytest tests/test_evaluator.py::test_evaluate_exam_handles_trailing_text_after_json tests/test_evaluator.py::test_evaluate_exam_handles_json_after_leading_text -v)",
+      "Bash(python -m pytest tests/test_evaluator.py -v)",
+      "Bash(python -c ' *)",
+      "Bash(gh repo *)",
+      "Bash(python qa_history.py)",
+      "Bash(git *)",
+      "Bash(python -m pytest tests/ -v --tb=short --rootdir=. -p no:cacheprovider)",
+      "Bash(PYTHONPATH=\"/c/Users/idan/Desktop/Idan/Personal/Claude/CoWork/Python Exam Prep/.worktrees/feat/code-question-context\" python -m pytest tests/ -v --tb=short)",
+      "Bash(python -m pytest tests/test_generator.py tests/test_evaluator.py -v --tb=short)",
+      "Bash(python -m pytest tests/test_generator.py tests/test_evaluator.py -v)",
+      "Bash(python -m pytest tests/test_generator.py::TestFixCodeExpectedOutputs::test_uses_setup_code_when_running_solution tests/test_generator.py::TestFixCodeExpectedOutputs::test_empty_setup_code_still_works -v)",
+      "Bash(python -m pytest tests/test_generator.py -v)",
+      "Bash(python -m pytest tests/test_evaluator.py::test_evaluate_exam_prepends_setup_code_for_student_execution -v)",
+      "Bash(python -m pytest tests/test_evaluator.py::test_evaluate_exam_includes_setup_code_in_grading_prompt tests/test_evaluator.py::test_evaluate_exam_omits_setup_code_line_when_empty -v)",
+      "Bash(python -m pytest tests/test_evaluator.py -v --tb=short)",
+      "Bash(python -c \"import server; print\\('server imports OK'\\)\")",
+      "Bash(python *)",
+      "Bash(python3)"
+    ]
+  }
+}

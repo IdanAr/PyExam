@@ -1,0 +1,2572 @@
+[
+  {
+    "generated_at": "2026-04-24T09:09:30",
+    "questions": [
+      "What is the final value of a after executing the following code?\na = [1, 2, 3]\na.append([4, 5])\na.extend([6])\nprint(a)",
+      "What does the following code output?\nprint(-23 // 5)",
+      "What does the following code output?\nx = 75\nresult = 'Low' if x < 50 else ('Medium' if x < 80 else 'High')\nprint(result)",
+      "Which pandas method allows you to apply sum() to one column and mean() to another in a single groupby operation?",
+      "What is the main difference between plt.subplot() and plt.subplots()?",
+      "What does the following code output?\nd = {'a': 10, 'b': 20}\nd2 = {v: k for k, v in d.items()}\nprint(d2)",
+      "How do you filter rows in a DataFrame where the column 'Name' contains the substring 'an' (case-insensitive)?",
+      "What does 'data...'.strip('.') return?",
+      "What does the following code output?\ni = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        break\n    print(i)",
+      "What parameter in plt.bar() accepts a list of colors to color bars conditionally?",
+      "What does the following code return?\ns1 = {1, 2, 3}\ns2 = {3, 4, 5}\nresult = s1 ^ s2\nprint(result)",
+      "What is the difference between df['col'].value_counts() and df.groupby('col').size()?",
+      "What does the following code output?\nrate = 0.125\nprint(f'{rate:.1%}')",
+      "What does any([False, False, False]) return?",
+      "Which two expressions are equivalent for checking non-null values in column 'A'?",
+      "What parameter in plt.hist() controls the color of the bar edges?",
+      "What is the type of x = (5)?",
+      "What does df.loc[1:3] return when the index is [0, 1, 2, 3, 4]?",
+      "What does the following code output?\nprint(-2 ** 2)",
+      "What does the following code output?\nnames = ['A', 'B']\nscores = [10, 20]\nfor i, (n, s) in enumerate(zip(names, scores), start=5):\n    print(i)",
+      "Variables & Data Types\nCreate variables principal = 1000 and rate = 0.045. Calculate the interest as principal * rate and print a formatted string: 'Interest earned: 4.50%' where the interest rate is displayed as a percentage with 2 decimal places:",
+      "Data Structures\nGiven the dictionary stock = {'ItemA': 12, 'ItemB': 5}, use the pop() method to remove 'ItemC' with a default value of 0, and print the result:",
+      "Control Flow\nGiven names = ['Alice', 'Bob', 'Carol', 'Dave'] and ages = [22, 35, 28, 40], use enumerate and zip together with a for loop to print only entries where the age is greater than 30, in the format 'Index: 1, Name: Bob, Age: 35':",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the maximum of UnitPrice and the minimum of UnitsInStock. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where UnitPrice is NOT between 15 and 20 AND UnitsInStock is greater than 20, then sort by ProductID ascending and print the result:",
+      "Matplotlib\nUsing the dictionary sales = {'Product A': 120, 'Product B': 85, 'Product C': 95}, create a bar chart with bars colored green if sales >= 100 else red, add title 'Sales Report', x-axis label 'Product', y-axis label 'Sales', and enable grid. Display the plot:"
+    ],
+    "concepts": [
+      {
+        "slug": "list-extend-vs-append-nested",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "floor-division-negative-dividend",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "ternary-nested-multi-condition",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "groupby-agg-multiple-functions",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "plt-subplot-vs-subplots-axes-return",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "dict-comprehension-key-value-swap",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "filter-str-contains-case-sensitive",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "string-strip-custom-chars",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "while-loop-break-vs-continue-flow",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "plt-bar-color-conditional-list-comprehension",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "set-operations-symmetric-difference",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "dataframe-value-counts-vs-groupby-size",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "f-string-expression-percent-format",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "any-all-with-empty-generator",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "filter-isnull-notnull-equivalence",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "hist-edgecolor-vs-color",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "tuple-single-element-trailing-comma",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "dataframe-loc-slice-inclusive-endpoint",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "exponent-precedence-with-negation",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "enumerate-with-zip-combined",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "f-string-nested-arithmetic-percent",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-get-with-default-vs-keyerror",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "zip-enumerate-combined-iteration",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-negated-multiple-condition",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-chart-custom-color-labels-grid",
+        "subject": "Matplotlib"
+      }
+    ],
+    "mastered": [
+      "What is the final value of a after executing the following code?\na = [1, 2, 3]\na.append([4, 5])\na.extend([6])\nprint(a)",
+      "What does the following code output?\nprint(-23 // 5)",
+      "What does the following code output?\nx = 75\nresult = 'Low' if x < 50 else ('Medium' if x < 80 else 'High')\nprint(result)",
+      "Which pandas method allows you to apply sum() to one column and mean() to another in a single groupby operation?",
+      "What is the main difference between plt.subplot() and plt.subplots()?",
+      "What does the following code output?\nd = {'a': 10, 'b': 20}\nd2 = {v: k for k, v in d.items()}\nprint(d2)",
+      "How do you filter rows in a DataFrame where the column 'Name' contains the substring 'an' (case-insensitive)?",
+      "What does 'data...'.strip('.') return?",
+      "What does the following code output?\ni = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        break\n    print(i)",
+      "What parameter in plt.bar() accepts a list of colors to color bars conditionally?",
+      "What does the following code return?\ns1 = {1, 2, 3}\ns2 = {3, 4, 5}\nresult = s1 ^ s2\nprint(result)",
+      "What does the following code output?\nrate = 0.125\nprint(f'{rate:.1%}')",
+      "What does any([False, False, False]) return?",
+      "Which two expressions are equivalent for checking non-null values in column 'A'?",
+      "What parameter in plt.hist() controls the color of the bar edges?",
+      "What is the type of x = (5)?",
+      "What does the following code output?\nprint(-2 ** 2)",
+      "What does the following code output?\nnames = ['A', 'B']\nscores = [10, 20]\nfor i, (n, s) in enumerate(zip(names, scores), start=5):\n    print(i)",
+      "Variables & Data Types\nCreate variables principal = 1000 and rate = 0.045. Calculate the interest as principal * rate and print a formatted string: 'Interest earned: 4.50%' where the interest rate is displayed as a percentage with 2 decimal places:",
+      "Data Structures\nGiven the dictionary stock = {'ItemA': 12, 'ItemB': 5}, use the pop() method to remove 'ItemC' with a default value of 0, and print the result:",
+      "Control Flow\nGiven names = ['Alice', 'Bob', 'Carol', 'Dave'] and ages = [22, 35, 28, 40], use enumerate and zip together with a for loop to print only entries where the age is greater than 30, in the format 'Index: 1, Name: Bob, Age: 35':",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the maximum of UnitPrice and the minimum of UnitsInStock. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where UnitPrice is NOT between 15 and 20 AND UnitsInStock is greater than 20, then sort by ProductID ascending and print the result:"
+    ],
+    "mastered_concepts": [
+      {
+        "slug": "list-extend-vs-append-nested",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "floor-division-negative-dividend",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "ternary-nested-multi-condition",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "groupby-agg-multiple-functions",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "plt-subplot-vs-subplots-axes-return",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "dict-comprehension-key-value-swap",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "filter-str-contains-case-sensitive",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "string-strip-custom-chars",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "while-loop-break-vs-continue-flow",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "plt-bar-color-conditional-list-comprehension",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "set-operations-symmetric-difference",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "f-string-expression-percent-format",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "any-all-with-empty-generator",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "filter-isnull-notnull-equivalence",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "hist-edgecolor-vs-color",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "tuple-single-element-trailing-comma",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "exponent-precedence-with-negation",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "enumerate-with-zip-combined",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "f-string-nested-arithmetic-percent",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-get-with-default-vs-keyerror",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "zip-enumerate-combined-iteration",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-negated-multiple-condition",
+        "subject": "Pandas B"
+      }
+    ],
+    "score": 89
+  },
+  {
+    "generated_at": "2026-04-24T12:21:18",
+    "questions": [
+      "What does the following code output?\nresult = -2 ** 4\nprint(result)",
+      "What error occurs when executing the following code?\nfs = frozenset([1, 2, 3])\nfs.add(4)",
+      "What does the following code output?\nnums = [2, 4, 6, 8]\nprint(any(n > 10 for n in nums))",
+      "What type of object is returned by the following code?\nimport pandas as pd\ndf = pd.DataFrame({'Cat': ['A', 'A', 'B'], 'Val': [10, 20, 30]})\nresult = df.groupby('Cat').agg({'Val': ['sum', 'mean']})\nprint(type(result))",
+      "Which pandas method filters rows where the 'Price' column is NOT between 20 and 80?",
+      "Which parameters in plt.text() control horizontal and vertical text alignment?",
+      "What does the following code output?\nx = 10\ny = 3\nprint(f'{x / y:.2f}')",
+      "What is the key difference between using dict.get() and dict.pop() with a default value?",
+      "What does the following code output?\nnames = ['Alice', 'Bob']\nscores = [85, 92]\nfor i, (n, s) in enumerate(zip(names, scores), start=1):\n    print(f'{i}: {n} - {s}')",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Price': [10, 20, 30]})\ndf['Price'] = df['Price'] * 1.5\nprint(df['Price'].iloc[0])",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'City': ['London', 'Paris', 'Berlin']})\nresult = df[df['City'].str.startswith('l')]\nprint(result)",
+      "What parameter in plt.bar() accepts a list of colors to color bars conditionally?",
+      "What does 'data...' .strip('.') return?",
+      "What does the following code output?\nmy_set = {1, 2, 2, 3, 3, 3}\nprint(len(my_set))",
+      "What does the following code output?\ni = 5\nwhile i > 0:\n    if i == 3:\n        i -= 1\n        continue\n    print(i)\n    i -= 1",
+      "What does df.groupby(['col1', 'col2']).size() return?",
+      "Which two expressions are equivalent for checking non-null values in column 'A'?",
+      "Which parameter in plt.scatter() controls the size of markers?",
+      "What type error occurs when executing the following code?\nx = 'False'\nif x:\n    print('True branch')\nelse:\n    print('False branch')",
+      "When calling plt.subplots(2, 1, sharex=True), what happens to the x-axis?",
+      "Variables & Data Types\nCreate variables base = 47 and divisor = 5. Use the modulo operator to calculate the remainder and print a formatted string: 'The remainder of 47 divided by 5 is 2' using an f-string:",
+      "Data Structures\nCreate a dictionary from the range 1 to 6 where keys are the numbers and values are 'even' if the number is even, else 'odd'. Print the dictionary:",
+      "Control Flow\nGiven names = ['Alice', 'Bob', 'Charlie'] and scores = [85, 92, 78], use enumerate and zip together in a for loop to print each index, name, and score in the format 'Index: 0, Name: Alice, Score: 85':",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the mean of UnitPrice. Rename the result column to 'AvgPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show employees whose FirstName contains 'an' (case-insensitive), sort by EmployeeID descending, and print the result:",
+      "Matplotlib\nUsing the lists categories = ['A', 'B', 'C', 'D'] and sales = [120, 95, 150, 80], create a bar chart where bars with sales greater than 100 are colored 'green' and others 'red'. Add title 'Sales by Category', x-axis label 'Category', y-axis label 'Sales', and display the plot:"
+    ],
+    "concepts": [
+      {
+        "slug": "exponent-negative-base-parentheses",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "frozenset-immutability-attribute-error",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "any-all-generator-expression",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "groupby-agg-multiple-functions",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-negated-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-text-ha-va-alignment",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-nested-division-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-pop-missing-key-default-parameter",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-with-zip-combined",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-scalar-multiply",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-startswith-case-sensitivity",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-color-conditional-list-comprehension",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-strip-custom-chars",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "set-uniqueness-count",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "while-loop-with-continue-increment",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-isnull-notnull-equivalence",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-scatter-size-parameter",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "bool-empty-string-vs-nonempty",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "plt-subplots-sharex-sharey",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-round-division-remainder",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-conditional",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "for-loop-enumerate-zip-format",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-agg-rename-column",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-contains-case-sort-descending",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-plot-conditional-color-with-labels",
+        "subject": "Matplotlib"
+      }
+    ],
+    "mastered": [
+      "What does the following code output?\nresult = -2 ** 4\nprint(result)",
+      "What error occurs when executing the following code?\nfs = frozenset([1, 2, 3])\nfs.add(4)",
+      "What does the following code output?\nnums = [2, 4, 6, 8]\nprint(any(n > 10 for n in nums))",
+      "What type of object is returned by the following code?\nimport pandas as pd\ndf = pd.DataFrame({'Cat': ['A', 'A', 'B'], 'Val': [10, 20, 30]})\nresult = df.groupby('Cat').agg({'Val': ['sum', 'mean']})\nprint(type(result))",
+      "Which pandas method filters rows where the 'Price' column is NOT between 20 and 80?",
+      "What does the following code output?\nx = 10\ny = 3\nprint(f'{x / y:.2f}')",
+      "What is the key difference between using dict.get() and dict.pop() with a default value?",
+      "What does the following code output?\nnames = ['Alice', 'Bob']\nscores = [85, 92]\nfor i, (n, s) in enumerate(zip(names, scores), start=1):\n    print(f'{i}: {n} - {s}')",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Price': [10, 20, 30]})\ndf['Price'] = df['Price'] * 1.5\nprint(df['Price'].iloc[0])",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'City': ['London', 'Paris', 'Berlin']})\nresult = df[df['City'].str.startswith('l')]\nprint(result)",
+      "What does 'data...' .strip('.') return?",
+      "What does the following code output?\nmy_set = {1, 2, 2, 3, 3, 3}\nprint(len(my_set))",
+      "What does the following code output?\ni = 5\nwhile i > 0:\n    if i == 3:\n        i -= 1\n        continue\n    print(i)\n    i -= 1",
+      "What does df.groupby(['col1', 'col2']).size() return?",
+      "Which two expressions are equivalent for checking non-null values in column 'A'?",
+      "Which parameter in plt.scatter() controls the size of markers?",
+      "What type error occurs when executing the following code?\nx = 'False'\nif x:\n    print('True branch')\nelse:\n    print('False branch')",
+      "When calling plt.subplots(2, 1, sharex=True), what happens to the x-axis?",
+      "Variables & Data Types\nCreate variables base = 47 and divisor = 5. Use the modulo operator to calculate the remainder and print a formatted string: 'The remainder of 47 divided by 5 is 2' using an f-string:",
+      "Data Structures\nCreate a dictionary from the range 1 to 6 where keys are the numbers and values are 'even' if the number is even, else 'odd'. Print the dictionary:",
+      "Control Flow\nGiven names = ['Alice', 'Bob', 'Charlie'] and scores = [85, 92, 78], use enumerate and zip together in a for loop to print each index, name, and score in the format 'Index: 0, Name: Alice, Score: 85':",
+      "Pandas B\nFilter the DataFrame to show employees whose FirstName contains 'an' (case-insensitive), sort by EmployeeID descending, and print the result:",
+      "Matplotlib\nUsing the lists categories = ['A', 'B', 'C', 'D'] and sales = [120, 95, 150, 80], create a bar chart where bars with sales greater than 100 are colored 'green' and others 'red'. Add title 'Sales by Category', x-axis label 'Category', y-axis label 'Sales', and display the plot:"
+    ],
+    "mastered_concepts": [
+      {
+        "slug": "exponent-negative-base-parentheses",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "frozenset-immutability-attribute-error",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "any-all-generator-expression",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "groupby-agg-multiple-functions",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-negated-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "f-string-nested-division-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-pop-missing-key-default-parameter",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-with-zip-combined",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-scalar-multiply",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-startswith-case-sensitivity",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "string-strip-custom-chars",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "set-uniqueness-count",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "while-loop-with-continue-increment",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-isnull-notnull-equivalence",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-scatter-size-parameter",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "bool-empty-string-vs-nonempty",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "plt-subplots-sharex-sharey",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-round-division-remainder",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-conditional",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "for-loop-enumerate-zip-format",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "filter-str-contains-case-sort-descending",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-plot-conditional-color-with-labels",
+        "subject": "Matplotlib"
+      }
+    ],
+    "score": 90
+  },
+  {
+    "generated_at": "2026-04-24T14:06:14",
+    "questions": [
+      "What does the following code output?\nresult = -3 ** 2\nprint(result)",
+      "What does the following code output?\ntext = 'Analytics'\nprint(text[-1:1:-2])",
+      "What does the following code output?\nnums = [10, 20, 30]\nval = nums.pop()\nprint(val)",
+      "What does the following code output?\nt1 = (1, 2)\nt2 = (3, 4)\nt3 = t1 + t2\nprint(len(t3))",
+      "What does the following code output?\ni = 0\nwhile i < 4:\n    i += 1\n    if i == 2:\n        continue\n    print(i)",
+      "What does the following code output?\nresult = [x if x % 3 == 0 else x * 2 for x in range(5)]\nprint(result)",
+      "What type of object is returned by the following code?\nimport pandas as pd\ndf = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})\nresult = df[df['A'] == 2]\nprint(type(result))",
+      "What does the between() method include by default?",
+      "In plt.text(), what do the parameters 'ha' and 'va' control?",
+      "What does the following code output?\na = 17\nb = 5\nprint(f'Result: {a // b}, Remainder: {a % b}')",
+      "What does the following code output?\nd = {'x': 10}\nresult = d.get('y', 'Not found')\nprint(result)",
+      "What is the difference between any([]) and any([False])?",
+      "Which method allows you to apply different aggregation functions to different columns in a groupby operation?",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie']})\nresult = df[df['Name'].str.startswith('a')]\nprint(result)",
+      "What is the correct parameter to control the thickness of bars in plt.barh()?",
+      "What does the following code output?\nx = 'False'\nif x:\n    print('True branch')\nelse:\n    print('False branch')",
+      "What error occurs when executing the following code?\nr = list(range(0, 10, -1))\nprint(r)",
+      "What does zip() do when the two input lists have different lengths?",
+      "What is the key difference between df.loc[1:3] and df.iloc[1:3]?",
+      "What happens to the original DataFrame when you call df.dropna() without inplace=True?",
+      "Variables & Data Types\nCreate variables dividend = 47 and divisor = 6. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 7, Remainder: 5' using an f-string:",
+      "Data Structures\nGiven the list values = [10, 20, 30, 40, 50], create a dictionary using dictionary comprehension where keys are the indices and values are the list elements, but only for indices that are odd. Print the resulting dictionary:",
+      "Control Flow\nGiven lists keys = ['a', 'b', 'c', 'd'] and nums = [5, 12, 8, 15], use enumerate and zip together in a for loop to calculate and print the sum of nums values at even indices (0, 2):",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the mean of UnitPrice. Rename the aggregated columns to 'TotalStock' and 'AvgPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where CategoryID is NOT in [1, 3], sort by UnitPrice ascending, and display only the first 2 rows. Print the result:",
+      "Matplotlib\nUsing the lists categories = ['X', 'Y', 'Z', 'W'] and counts = [25, 40, 15, 35], create a bar chart where bars with counts greater than 30 are colored 'blue' and others 'orange'. Add title 'Category Counts', x-axis label 'Category', y-axis label 'Count', enable the grid, and display the plot:"
+    ],
+    "concepts": [
+      {
+        "slug": "exponent-negative-base-parentheses",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "string-slicing-negative-start-stop",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "list-pop-with-index",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "tuple-concatenation-len",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "while-loop-increment-before-continue",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "nested-list-comprehension-conditional-expression",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-series-returned-type-filter",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-inclusive-default",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-text-ha-va-parameters",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-nested-division-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-pop-missing-key-with-default",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "any-empty-vs-nonempty",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "groupby-agg-multiple-functions",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-startswith-case-sensitivity",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-vs-barh-width-height",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "bool-empty-string-vs-nonempty",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "range-step-negative-empty",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "zip-length-mismatch",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-iloc-loc-difference",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "dataframe-dropna-inplace",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "f-string-floor-division-remainder-formatted",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-conditional",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "for-loop-enumerate-zip-conditional-sum",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-isin-negation-sort",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-plot-conditional-color-with-labels",
+        "subject": "Matplotlib"
+      }
+    ],
+    "mastered": [
+      "What does the following code output?\nresult = -3 ** 2\nprint(result)",
+      "What does the following code output?\ntext = 'Analytics'\nprint(text[-1:1:-2])",
+      "What does the following code output?\nnums = [10, 20, 30]\nval = nums.pop()\nprint(val)",
+      "What does the following code output?\nt1 = (1, 2)\nt2 = (3, 4)\nt3 = t1 + t2\nprint(len(t3))",
+      "What does the following code output?\ni = 0\nwhile i < 4:\n    i += 1\n    if i == 2:\n        continue\n    print(i)",
+      "What does the following code output?\nresult = [x if x % 3 == 0 else x * 2 for x in range(5)]\nprint(result)",
+      "What type of object is returned by the following code?\nimport pandas as pd\ndf = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})\nresult = df[df['A'] == 2]\nprint(type(result))",
+      "What does the between() method include by default?",
+      "In plt.text(), what do the parameters 'ha' and 'va' control?",
+      "What does the following code output?\na = 17\nb = 5\nprint(f'Result: {a // b}, Remainder: {a % b}')",
+      "What does the following code output?\nd = {'x': 10}\nresult = d.get('y', 'Not found')\nprint(result)",
+      "Which method allows you to apply different aggregation functions to different columns in a groupby operation?",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie']})\nresult = df[df['Name'].str.startswith('a')]\nprint(result)",
+      "What is the correct parameter to control the thickness of bars in plt.barh()?",
+      "What does the following code output?\nx = 'False'\nif x:\n    print('True branch')\nelse:\n    print('False branch')",
+      "What does zip() do when the two input lists have different lengths?",
+      "What is the key difference between df.loc[1:3] and df.iloc[1:3]?",
+      "Variables & Data Types\nCreate variables dividend = 47 and divisor = 6. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 7, Remainder: 5' using an f-string:",
+      "Control Flow\nGiven lists keys = ['a', 'b', 'c', 'd'] and nums = [5, 12, 8, 15], use enumerate and zip together in a for loop to calculate and print the sum of nums values at even indices (0, 2):",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the mean of UnitPrice. Rename the aggregated columns to 'TotalStock' and 'AvgPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where CategoryID is NOT in [1, 3], sort by UnitPrice ascending, and display only the first 2 rows. Print the result:",
+      "Matplotlib\nUsing the lists categories = ['X', 'Y', 'Z', 'W'] and counts = [25, 40, 15, 35], create a bar chart where bars with counts greater than 30 are colored 'blue' and others 'orange'. Add title 'Category Counts', x-axis label 'Category', y-axis label 'Count', enable the grid, and display the plot:"
+    ],
+    "mastered_concepts": [
+      {
+        "slug": "exponent-negative-base-parentheses",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "string-slicing-negative-start-stop",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "list-pop-with-index",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "tuple-concatenation-len",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "while-loop-increment-before-continue",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "nested-list-comprehension-conditional-expression",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-series-returned-type-filter",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-inclusive-default",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-text-ha-va-parameters",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-nested-division-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-pop-missing-key-with-default",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "groupby-agg-multiple-functions",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-startswith-case-sensitivity",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-vs-barh-width-height",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "bool-empty-string-vs-nonempty",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "zip-length-mismatch",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-iloc-loc-difference",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "f-string-floor-division-remainder-formatted",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "for-loop-enumerate-zip-conditional-sum",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-isin-negation-sort",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-plot-conditional-color-with-labels",
+        "subject": "Matplotlib"
+      }
+    ],
+    "score": 88
+  },
+  {
+    "generated_at": "2026-04-24T17:15:58",
+    "questions": [
+      "What does the following code output?\nlst = [10, 20, 30, 40, 50]\nresult = lst.pop(2)\nprint(result)\nprint(len(lst))",
+      "What does the following code output?\nresult = -2 ** 2\nprint(result)",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Price': [10, 25, 50, 75, 100]})\nresult = df[~df['Price'].between(20, 80)]\nprint(len(result))",
+      "What does the following code output?\ni = 5\nwhile i > 0:\n    if i == 3:\n        i -= 1\n        continue\n    print(i)\n    i -= 1",
+      "In plt.text(), which parameter controls the angle of the displayed text?",
+      "Which pandas method allows you to apply sum() to one column and mean() to another in a single groupby operation?",
+      "What does the following code output?\nkeys = ['a', 'b', 'c', 'd']\nvalues = [10, 20, 30, 40]\nd = {keys[i]: values[i] for i in range(len(keys)) if i % 2 == 0}\nprint(d)",
+      "What does the following code output?\na = 17\nb = 5\nprint(f'Result: {a // b}, Remainder: {a % b}')",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie']})\nresult = df[df['Name'].str.endswith('e')]\nprint(result)",
+      "What is the most efficient approach to iterate over both index and value in a list?",
+      "What parameter in plt.hist() controls the number of bins?",
+      "What does the following code return?\ns1 = {1, 2, 3}\ns2 = {3, 4, 5}\nresult = s1 ^ s2\nprint(result)",
+      "What type of object is returned by the following code?\nimport pandas as pd\ndf = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})\nresult = df[df['A'] == 2]\nprint(type(result))",
+      "What does the following code output?\ntext = 'Analytics'\nprint(text[7:2:-2])",
+      "What does all([]) return?",
+      "What does df[df['Price'].between(10, 50)] include by default?",
+      "When calling plt.subplots(2, 1, sharex=True), what happens to the x-axis?",
+      "What does the following code output?\nt1 = (1, 2)\nt2 = (3, 4)\nresult = (t1, t2)\nprint(len(result))",
+      "What does zip() do when the two input lists have different lengths?",
+      "What does df.groupby(['col1', 'col2']).size() return?",
+      "Variables & Data Types\nCreate a variable rate = 0.08675. Print a formatted string: 'Interest Rate: 8.68%' where rate is formatted as a percentage with 2 decimal places:",
+      "Data Structures\nGiven the dictionary prices = {'apple': 5, 'banana': 3, 'cherry': 8, 'date': 2}, create a new dictionary containing only items where the price is greater than 3, with each price increased by 10%. Print the resulting dictionary:",
+      "Control Flow\nGiven names = ['Alice', 'Bob', 'Carol', 'Dave'] and ages = [22, 35, 28, 40], use enumerate and zip together with a for loop to print only entries where the age is greater than 30, in the format 'Index: 1, Name: Bob, Age: 35':",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the mean of UnitPrice. Rename the aggregated columns to 'TotalStock' and 'AvgPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where UnitPrice is NOT between 15 and 20 AND UnitsInStock is greater than 20, then sort by ProductID ascending and print the result:",
+      "Matplotlib\nUsing the lists categories = ['A', 'B', 'C', 'D'] and sales = [120, 95, 150, 80], create a bar chart where bars with sales greater than 100 are colored 'green' and others 'red'. Add title 'Sales by Category', x-axis label 'Category', y-axis label 'Sales', and display the plot:"
+    ],
+    "concepts": [
+      {
+        "slug": "list-pop-index-behavior",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "negative-exponent-operator-order",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "filter-between-negated-multiple-condition",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "while-loop-increment-placement",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "plt-text-parameters-usage",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "dict-comprehension-key-filter-at-even-index",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "f-string-floor-division-remainder-formatted",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "filter-str-startswith-case-sensitivity",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "enumerate-zip-filter-accumulate-sum",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "hist-bins-vs-edgecolor",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "set-symmetric-difference-operator",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "series-vs-dataframe-type-returned",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "string-slice-negative-step-with-range",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "any-all-generator-expression",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-between-inclusive-parameter",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-subplots-sharex-sharey",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "tuple-len-after-concatenation",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "zip-unequal-length-lists",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-size-vs-count",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "f-string-nested-arithmetic-percent",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-filter-transform",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-conditional-filter-print",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-not-between-and-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-plot-conditional-color-with-labels",
+        "subject": "Matplotlib"
+      }
+    ],
+    "mastered": [
+      "What does the following code output?\nlst = [10, 20, 30, 40, 50]\nresult = lst.pop(2)\nprint(result)\nprint(len(lst))",
+      "What does the following code output?\nresult = -2 ** 2\nprint(result)",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Price': [10, 25, 50, 75, 100]})\nresult = df[~df['Price'].between(20, 80)]\nprint(len(result))",
+      "What does the following code output?\ni = 5\nwhile i > 0:\n    if i == 3:\n        i -= 1\n        continue\n    print(i)\n    i -= 1",
+      "In plt.text(), which parameter controls the angle of the displayed text?",
+      "Which pandas method allows you to apply sum() to one column and mean() to another in a single groupby operation?",
+      "What does the following code output?\nkeys = ['a', 'b', 'c', 'd']\nvalues = [10, 20, 30, 40]\nd = {keys[i]: values[i] for i in range(len(keys)) if i % 2 == 0}\nprint(d)",
+      "What does the following code output?\na = 17\nb = 5\nprint(f'Result: {a // b}, Remainder: {a % b}')",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie']})\nresult = df[df['Name'].str.endswith('e')]\nprint(result)",
+      "What is the most efficient approach to iterate over both index and value in a list?",
+      "What parameter in plt.hist() controls the number of bins?",
+      "What does the following code return?\ns1 = {1, 2, 3}\ns2 = {3, 4, 5}\nresult = s1 ^ s2\nprint(result)",
+      "What type of object is returned by the following code?\nimport pandas as pd\ndf = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})\nresult = df[df['A'] == 2]\nprint(type(result))",
+      "What does the following code output?\ntext = 'Analytics'\nprint(text[7:2:-2])",
+      "What does all([]) return?",
+      "What does df[df['Price'].between(10, 50)] include by default?",
+      "When calling plt.subplots(2, 1, sharex=True), what happens to the x-axis?",
+      "What does zip() do when the two input lists have different lengths?",
+      "What does df.groupby(['col1', 'col2']).size() return?",
+      "Variables & Data Types\nCreate a variable rate = 0.08675. Print a formatted string: 'Interest Rate: 8.68%' where rate is formatted as a percentage with 2 decimal places:",
+      "Control Flow\nGiven names = ['Alice', 'Bob', 'Carol', 'Dave'] and ages = [22, 35, 28, 40], use enumerate and zip together with a for loop to print only entries where the age is greater than 30, in the format 'Index: 1, Name: Bob, Age: 35':",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the mean of UnitPrice. Rename the aggregated columns to 'TotalStock' and 'AvgPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where UnitPrice is NOT between 15 and 20 AND UnitsInStock is greater than 20, then sort by ProductID ascending and print the result:",
+      "Matplotlib\nUsing the lists categories = ['A', 'B', 'C', 'D'] and sales = [120, 95, 150, 80], create a bar chart where bars with sales greater than 100 are colored 'green' and others 'red'. Add title 'Sales by Category', x-axis label 'Category', y-axis label 'Sales', and display the plot:"
+    ],
+    "mastered_concepts": [
+      {
+        "slug": "list-pop-index-behavior",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "negative-exponent-operator-order",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "filter-between-negated-multiple-condition",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "while-loop-increment-placement",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "plt-text-parameters-usage",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "dict-comprehension-key-filter-at-even-index",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "f-string-floor-division-remainder-formatted",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "filter-str-startswith-case-sensitivity",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "enumerate-zip-filter-accumulate-sum",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "hist-bins-vs-edgecolor",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "set-symmetric-difference-operator",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "series-vs-dataframe-type-returned",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "string-slice-negative-step-with-range",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "any-all-generator-expression",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-between-inclusive-parameter",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-subplots-sharex-sharey",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "zip-unequal-length-lists",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-size-vs-count",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "f-string-nested-arithmetic-percent",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "enumerate-zip-conditional-filter-print",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-not-between-and-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-plot-conditional-color-with-labels",
+        "subject": "Matplotlib"
+      }
+    ],
+    "score": 90
+  },
+  {
+    "generated_at": "2026-04-25T11:48:56",
+    "questions": [
+      "What does the following code output?\nimport pandas as pd\ndf = pd.DataFrame({'City': ['London', 'Paris', 'Berlin', 'Madrid']})\nresult = df[~df['City'].str.startswith('L') & (df['City'].str.len() > 5)]\nprint(len(result))",
+      "What does the following code output?\nx = -3\nresult = x ** 2 / 3\nprint(result)",
+      "What error occurs when executing the following code?\nfs = frozenset([10, 20, 30])\nfs.add(40)",
+      "What does the following code output?\nnums = [2, 4, 6, 8]\nprint(all(n > 0 for n in nums))\nprint(any(n > 5 for n in nums))",
+      "In plt.subplot(3, 2, 5), what does the first parameter (3) represent?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Cat': ['X', 'X', 'Y'], 'Val': [10, 20, 30]})\nresult = df.groupby('Cat').agg({'Val': ['sum', 'mean']})\nprint(type(result))",
+      "What does the following code output?\ntext = 'PythonProgramming'\nprint(text[-10:-3:2])",
+      "What error occurs when executing the following code?\nd = {'a': 100, 'b': 200}\nvalue = d.pop('c')\nprint(value)",
+      "What is the main difference between df[df['Price'].between(20, 80)] and df[~df['Price'].between(20, 80)]?",
+      "In plt.text(x, y, s, rotation=45), what does the rotation parameter control?",
+      "What does the following code output?\nnames = ['Alice', 'Bob', 'Charlie']\nages = [30, 25, 35]\nfor i, (n, a) in enumerate(zip(names, ages), start=1):\n    if a >= 30:\n        print(f'{i}: {n}')",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Price': [100, 200, 300]})\ndf['Price'] = df['Price'] / 2\nprint(df['Price'].iloc[1])",
+      "What does the following code output?\nrate = 0.8765\nprint(f'{rate:.2%}')",
+      "What does the following code output?\nnums = [10, 20, 30, 40]\nval = nums.pop()\nprint(val)\nprint(len(nums))",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie']})\nresult = df[~df['Name'].str.endswith('e')]\nprint(result)",
+      "What does the following code output?\nscore = 78\nresult = 'A' if score >= 90 else ('B' if score >= 75 else 'C')\nprint(result)",
+      "Which parameter controls the thickness of bars in plt.barh()?",
+      "What is the main difference between df.groupby('col').size() and df.groupby('col').count()?",
+      "What does the following code output?\nprint(-17 // 4)",
+      "Which syntax correctly selects multiple columns 'Name' and 'Salary' from a DataFrame df?",
+      "Variables & Data Types\nCreate variables base = 5 and exponent = 2. Calculate base raised to the power of exponent, divide by 2, and print a formatted string: 'Result: 12.50' using an f-string with two decimal places:",
+      "Data Structures\nGiven the dictionary stock = {'A': 10, 'B': 15, 'C': 20, 'D': 25}, create a new dictionary using dictionary comprehension where only keys with values greater than 15 are included, and each value is increased by 5. Print the resulting dictionary:",
+      "Control Flow\nGiven lists names = ['Alice', 'Bob', 'Charlie', 'Dave'] and scores = [85, 92, 78, 88], use enumerate and zip together in a for loop to calculate and print the sum of scores for entries where the index is odd (1, 3):",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the mean of UnitPrice and the maximum of UnitsInStock. Rename the aggregated columns to 'AvgPrice' and 'MaxStock'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show employees whose EmployeeID is NOT in [2, 4] and whose Salary is between 3000 and 4000 (inclusive), sort by Salary descending, and display only the first 2 rows. Print the result:",
+      "Matplotlib\nUsing the lists categories = ['P', 'Q', 'R', 'S'] and values = [22, 38, 14, 29], create a bar chart where bars with values greater than 25 are colored 'blue' and others 'red'. Add title 'Category Analysis', x-axis label 'Category', y-axis label 'Value', enable the grid, and display the plot:"
+    ],
+    "concepts": [
+      {
+        "slug": "filter-str-startswith-negated-multi-condition",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "exponent-operator-negative-base",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "frozenset-add-method-error",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "all-any-generator-with-conditions",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "plt-subplot-parameter-order-rows-cols",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "string-slicing-negative-start-stop",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-pop-missing-key-with-default",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "filter-between-exclusive-boundaries-negated",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-text-parameters-x-y-rotation",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "enumerate-zip-combined-with-filter",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-scalar-multiply",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "f-string-percentage-format-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "list-pop-without-index-return-value",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "filter-str-endswith-case-insensitive-negated",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "nested-ternary-with-multiple-conditions",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "plt-barh-height-parameter",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "dataframe-groupby-count-vs-size",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "floor-division-negative-dividend",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dataframe-column-select-double-bracket-syntax",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "f-string-nested-division-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-key-filter-at-even-index",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-conditional-filter-print",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-mean-with-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-isin-negated-between-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-plot-conditional-color-with-labels",
+        "subject": "Matplotlib"
+      }
+    ],
+    "mastered": [
+      "What does the following code output?\nimport pandas as pd\ndf = pd.DataFrame({'City': ['London', 'Paris', 'Berlin', 'Madrid']})\nresult = df[~df['City'].str.startswith('L') & (df['City'].str.len() > 5)]\nprint(len(result))",
+      "What error occurs when executing the following code?\nfs = frozenset([10, 20, 30])\nfs.add(40)",
+      "What does the following code output?\nnums = [2, 4, 6, 8]\nprint(all(n > 0 for n in nums))\nprint(any(n > 5 for n in nums))",
+      "In plt.subplot(3, 2, 5), what does the first parameter (3) represent?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Cat': ['X', 'X', 'Y'], 'Val': [10, 20, 30]})\nresult = df.groupby('Cat').agg({'Val': ['sum', 'mean']})\nprint(type(result))",
+      "What does the following code output?\ntext = 'PythonProgramming'\nprint(text[-10:-3:2])",
+      "What error occurs when executing the following code?\nd = {'a': 100, 'b': 200}\nvalue = d.pop('c')\nprint(value)",
+      "What is the main difference between df[df['Price'].between(20, 80)] and df[~df['Price'].between(20, 80)]?",
+      "In plt.text(x, y, s, rotation=45), what does the rotation parameter control?",
+      "What does the following code output?\nnames = ['Alice', 'Bob', 'Charlie']\nages = [30, 25, 35]\nfor i, (n, a) in enumerate(zip(names, ages), start=1):\n    if a >= 30:\n        print(f'{i}: {n}')",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Price': [100, 200, 300]})\ndf['Price'] = df['Price'] / 2\nprint(df['Price'].iloc[1])",
+      "What does the following code output?\nrate = 0.8765\nprint(f'{rate:.2%}')",
+      "What does the following code output?\nnums = [10, 20, 30, 40]\nval = nums.pop()\nprint(val)\nprint(len(nums))",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie']})\nresult = df[~df['Name'].str.endswith('e')]\nprint(result)",
+      "What does the following code output?\nscore = 78\nresult = 'A' if score >= 90 else ('B' if score >= 75 else 'C')\nprint(result)",
+      "Which parameter controls the thickness of bars in plt.barh()?",
+      "What is the main difference between df.groupby('col').size() and df.groupby('col').count()?",
+      "Which syntax correctly selects multiple columns 'Name' and 'Salary' from a DataFrame df?",
+      "Variables & Data Types\nCreate variables base = 5 and exponent = 2. Calculate base raised to the power of exponent, divide by 2, and print a formatted string: 'Result: 12.50' using an f-string with two decimal places:",
+      "Data Structures\nGiven the dictionary stock = {'A': 10, 'B': 15, 'C': 20, 'D': 25}, create a new dictionary using dictionary comprehension where only keys with values greater than 15 are included, and each value is increased by 5. Print the resulting dictionary:",
+      "Control Flow\nGiven lists names = ['Alice', 'Bob', 'Charlie', 'Dave'] and scores = [85, 92, 78, 88], use enumerate and zip together in a for loop to calculate and print the sum of scores for entries where the index is odd (1, 3):",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the mean of UnitPrice and the maximum of UnitsInStock. Rename the aggregated columns to 'AvgPrice' and 'MaxStock'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show employees whose EmployeeID is NOT in [2, 4] and whose Salary is between 3000 and 4000 (inclusive), sort by Salary descending, and display only the first 2 rows. Print the result:",
+      "Matplotlib\nUsing the lists categories = ['P', 'Q', 'R', 'S'] and values = [22, 38, 14, 29], create a bar chart where bars with values greater than 25 are colored 'blue' and others 'red'. Add title 'Category Analysis', x-axis label 'Category', y-axis label 'Value', enable the grid, and display the plot:"
+    ],
+    "mastered_concepts": [
+      {
+        "slug": "filter-str-startswith-negated-multi-condition",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "frozenset-add-method-error",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "all-any-generator-with-conditions",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "plt-subplot-parameter-order-rows-cols",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "string-slicing-negative-start-stop",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-pop-missing-key-with-default",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "filter-between-exclusive-boundaries-negated",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-text-parameters-x-y-rotation",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "enumerate-zip-combined-with-filter",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-scalar-multiply",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "f-string-percentage-format-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "list-pop-without-index-return-value",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "filter-str-endswith-case-insensitive-negated",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "nested-ternary-with-multiple-conditions",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "plt-barh-height-parameter",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "dataframe-groupby-count-vs-size",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "dataframe-column-select-double-bracket-syntax",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "f-string-nested-division-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-key-filter-at-even-index",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-conditional-filter-print",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-mean-with-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-isin-negated-between-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-plot-conditional-color-with-labels",
+        "subject": "Matplotlib"
+      }
+    ],
+    "score": 96
+  },
+  {
+    "generated_at": "2026-04-25T12:48:34",
+    "questions": [
+      "What does the following code output?\nx = -3\ny = x ** 2 / 3\nprint(y)",
+      "What error occurs when executing the following code?\nt = ([1, 2], [3, 4])\nt[0].append(5)\nprint(t)",
+      "What does the following code output?\nvalue = 55\nresult = 'Low' if value < 30 else ('Mid' if value <= 60 else 'High')\nprint(result)",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Qty': [100, 200, 300]})\ndf['Qty'] = df['Qty'] / 10\nprint(df['Qty'].iloc[1])",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Andrew']})\nresult = df[df['Name'].str.startswith('a')]\nprint(result)",
+      "In plt.subplot(2, 3, 5), what does the first parameter (2) represent?",
+      "What is the main difference between .strip() and .strip('.')?",
+      "What does the following code return?\nd = {'a': 5, 'b': 10}\nval = d.pop('c', 0)\nprint(val)",
+      "What does the following code output?\na = [2, 4, 6]\nb = [1, 3, 5]\ntotal = 0\nfor i, (x, y) in enumerate(zip(a, b)):\n    if i % 2 == 0:\n        total += x * y\nprint(total)",
+      "Which pandas method allows aggregating multiple columns with different functions and renaming the results in one operation?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'ID': [1, 2, 3, 4, 5], 'Val': [10, 20, 30, 40, 50]})\nresult = df[~df['ID'].isin([2, 4]) & (df['Val'] > 25)]\nprint(len(result))",
+      "Which parameter in plt.bar() accepts a list to assign individual colors to each bar?",
+      "What does the following code output?\nword = 'Machine'\nprint(word[-2::-3])",
+      "What error occurs when executing the following code?\nfs1 = frozenset([1, 2, 3])\nfs2 = frozenset([3, 4, 5])\nfs1.update(fs2)",
+      "What does the following code output?\nvals = [1, 0, 3]\nprint(all(vals))\nprint(any(vals))",
+      "What is the main difference between df.groupby('col').size() and df.groupby('col').count() when the DataFrame contains null values?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Price': [10, 25, 50, 75, 100]})\nresult = df[~df['Price'].between(25, 75)]\nprint(len(result))",
+      "What parameter in plt.scatter() controls the size of individual markers?",
+      "What does the following code output?\nnums = [0, 1, 2, 3, 4, 5]\nprint(nums[5:1:-1])",
+      "What does the following code output?\nlst = ['a', 'b', 'c', 'd']\nd = {i: v for i, v in enumerate(lst) if i % 2 == 1}\nprint(d)",
+      "Variables & Data Types\nCreate variables num = 83 and divisor = 7. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 11, Remainder: 6' using an f-string:",
+      "Data Structures\nGiven the dictionary sales = {'ProductA': 15, 'ProductB': 8, 'ProductC': 22, 'ProductD': 4}, create a new dictionary containing only items where the sales value is greater than 10, with each value tripled. Print the resulting dictionary:",
+      "Control Flow\nGiven names = ['Alice', 'Bob', 'Carol', 'Dave'] and values = [12, 25, 18, 30], use enumerate and zip together in a for loop to print the sum of values at even indices (0, 2):",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the maximum of UnitPrice. Rename the aggregated columns to 'TotalUnits' and 'MaxPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where CategoryID is NOT in [1, 3] AND UnitsInStock is between 10 and 40 (inclusive), sort by UnitPrice descending, and display only the first 2 rows. Print the result:",
+      "Matplotlib\nUsing the lists regions = ['North', 'South', 'East', 'West'] and sales = [320, 280, 350, 290], create a bar chart where bars with sales greater than 300 are colored 'green' and others 'red'. Add title 'Regional Sales', x-axis label 'Region', y-axis label 'Sales', enable the grid, and display the plot:"
+    ],
+    "concepts": [
+      {
+        "slug": "exponent-operator-with-negative-base-and-division",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "tuple-immutability-nested-list-modification",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "ternary-operator-with-comparison-chain",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-division-with-scalar",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-endswith-case-insensitive-negated",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "subplot-parameter-rows-cols-index",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-strip-method-custom-argument",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-pop-with-default-value-missing-key",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-conditional-filter-print",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "groupby-multiple-columns-size",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-not-isin-and-greater-than",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-color-parameter-list",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-slicing-negative-start-stop",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "frozenset-union-operation",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "all-any-mixed-truthy-values",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-count-vs-size",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-exclusive-boundaries-negated",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-scatter-size-parameter",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "list-slicing-with-negative-step-boundary",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "dict-comprehension-conditional",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "floor-division-modulo-f-string-formatting",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-filter-multiply-value",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-filter-sum-even-indices",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-isin-negated-between-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-chart-custom-color-labels-grid",
+        "subject": "Matplotlib"
+      }
+    ],
+    "mastered": [
+      "What does the following code output?\nx = -3\ny = x ** 2 / 3\nprint(y)",
+      "What error occurs when executing the following code?\nt = ([1, 2], [3, 4])\nt[0].append(5)\nprint(t)",
+      "What does the following code output?\nvalue = 55\nresult = 'Low' if value < 30 else ('Mid' if value <= 60 else 'High')\nprint(result)",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Qty': [100, 200, 300]})\ndf['Qty'] = df['Qty'] / 10\nprint(df['Qty'].iloc[1])",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Andrew']})\nresult = df[df['Name'].str.startswith('a')]\nprint(result)",
+      "In plt.subplot(2, 3, 5), what does the first parameter (2) represent?",
+      "What is the main difference between .strip() and .strip('.')?",
+      "What does the following code return?\nd = {'a': 5, 'b': 10}\nval = d.pop('c', 0)\nprint(val)",
+      "What does the following code output?\na = [2, 4, 6]\nb = [1, 3, 5]\ntotal = 0\nfor i, (x, y) in enumerate(zip(a, b)):\n    if i % 2 == 0:\n        total += x * y\nprint(total)",
+      "Which pandas method allows aggregating multiple columns with different functions and renaming the results in one operation?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'ID': [1, 2, 3, 4, 5], 'Val': [10, 20, 30, 40, 50]})\nresult = df[~df['ID'].isin([2, 4]) & (df['Val'] > 25)]\nprint(len(result))",
+      "Which parameter in plt.bar() accepts a list to assign individual colors to each bar?",
+      "What does the following code output?\nword = 'Machine'\nprint(word[-2::-3])",
+      "What error occurs when executing the following code?\nfs1 = frozenset([1, 2, 3])\nfs2 = frozenset([3, 4, 5])\nfs1.update(fs2)",
+      "What does the following code output?\nvals = [1, 0, 3]\nprint(all(vals))\nprint(any(vals))",
+      "What is the main difference between df.groupby('col').size() and df.groupby('col').count() when the DataFrame contains null values?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Price': [10, 25, 50, 75, 100]})\nresult = df[~df['Price'].between(25, 75)]\nprint(len(result))",
+      "What does the following code output?\nnums = [0, 1, 2, 3, 4, 5]\nprint(nums[5:1:-1])",
+      "What does the following code output?\nlst = ['a', 'b', 'c', 'd']\nd = {i: v for i, v in enumerate(lst) if i % 2 == 1}\nprint(d)",
+      "Variables & Data Types\nCreate variables num = 83 and divisor = 7. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 11, Remainder: 6' using an f-string:",
+      "Data Structures\nGiven the dictionary sales = {'ProductA': 15, 'ProductB': 8, 'ProductC': 22, 'ProductD': 4}, create a new dictionary containing only items where the sales value is greater than 10, with each value tripled. Print the resulting dictionary:",
+      "Control Flow\nGiven names = ['Alice', 'Bob', 'Carol', 'Dave'] and values = [12, 25, 18, 30], use enumerate and zip together in a for loop to print the sum of values at even indices (0, 2):",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the maximum of UnitPrice. Rename the aggregated columns to 'TotalUnits' and 'MaxPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where CategoryID is NOT in [1, 3] AND UnitsInStock is between 10 and 40 (inclusive), sort by UnitPrice descending, and display only the first 2 rows. Print the result:",
+      "Matplotlib\nUsing the lists regions = ['North', 'South', 'East', 'West'] and sales = [320, 280, 350, 290], create a bar chart where bars with sales greater than 300 are colored 'green' and others 'red'. Add title 'Regional Sales', x-axis label 'Region', y-axis label 'Sales', enable the grid, and display the plot:"
+    ],
+    "mastered_concepts": [
+      {
+        "slug": "exponent-operator-with-negative-base-and-division",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "tuple-immutability-nested-list-modification",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "ternary-operator-with-comparison-chain",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-division-with-scalar",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-endswith-case-insensitive-negated",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "subplot-parameter-rows-cols-index",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-strip-method-custom-argument",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-pop-with-default-value-missing-key",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-conditional-filter-print",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "groupby-multiple-columns-size",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-not-isin-and-greater-than",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-color-parameter-list",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-slicing-negative-start-stop",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "frozenset-union-operation",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "all-any-mixed-truthy-values",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-count-vs-size",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-exclusive-boundaries-negated",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "list-slicing-with-negative-step-boundary",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "dict-comprehension-conditional",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "floor-division-modulo-f-string-formatting",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-filter-multiply-value",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-filter-sum-even-indices",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-isin-negated-between-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-chart-custom-color-labels-grid",
+        "subject": "Matplotlib"
+      }
+    ],
+    "score": 97
+  },
+  {
+    "generated_at": "2026-04-25T16:33:46",
+    "questions": [
+      "What does the following code output?\nresult = (2 + 3) ** 2\nprint(result)",
+      "What does the following code output?\nd = {'x': 10, 'y': 20, 'z': 30}\nresult = list(d.keys())\nprint(result[1])",
+      "What does the following code output?\nresult = [x if x % 2 == 0 else x + 1 for x in range(5)]\nprint(result)",
+      "Which statement correctly describes the difference between df.groupby('col')['val'].mean() and df.groupby('col', as_index=False)['val'].mean()?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie', 'Dave']})\nresult = df[df['Name'].str.len() > 4]\nprint(len(result))",
+      "In plt.text(x, y, s, rotation=45), what does the first parameter (x) control?",
+      "What does the following code output?\ntext = 'hello'\ntext.replace('l', 'x')\nprint(text)",
+      "What is the main difference between dict.update() and dict assignment (dict[key] = value)?",
+      "What does the following code output?\ndata = ['a', 'b', 'c']\nfor i, v in enumerate(data, start=10):\n    print(i)\n    break",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'A': [1, 2, 3, 4]})\ndf['B'] = [10, 20]\nprint(df)",
+      "What is the default behavior of the between() method regarding boundary inclusion?",
+      "When switching from plt.bar() to plt.barh(), what changes in the parameter usage?",
+      "What does the following code output?\nx = 7\ny = 3\nprint(f'{int(x / y)}')",
+      "What error occurs when executing the following code?\noriginal = [1, 2, 3]\ncopy = original\ncopy.clear()\nprint(original)",
+      "What happens when using zip() with lists of different lengths?",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Val': [10, 20, 30]})\ndf['Result'] = df['Val'] + 5 * 2\nprint(df['Result'].iloc[0])",
+      "What error occurs when executing the following code?\nimport pandas as pd\ndf = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})\nresult = df[df['A'] > 1 | df['B'] < 6]\nprint(result)",
+      "Which parameter value in plt.legend() places the legend in the upper right corner?",
+      "What does the following code output?\ntext = 'aaaa'\nprint(text.count('aa'))",
+      "What does the following code output?\nkeys = ['a', 'b', 'c']\nvalues = [1, 2, 3]\nd = {k: v*2 for k, v in zip(keys, values)}\nprint(d['b'])",
+      "Variables & Data Types\nCreate variables num = 95 and divisor = 8. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 11, Remainder: 7' using an f-string:",
+      "Data Structures\nGiven the dictionary prices = {'apple': 10, 'banana': 5, 'cherry': 15, 'date': 3}, create a new dictionary containing only items where the price is greater than 5, with each price increased by 2. Print the resulting dictionary:",
+      "Control Flow\nGiven lists items = ['x', 'y', 'z', 'w'] and counts = [10, 25, 15, 30], use enumerate and zip together in a for loop to calculate and print the sum of counts values at odd indices (1, 3):",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the maximum of UnitPrice. Rename the aggregated columns to 'TotalStock' and 'MaxPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where ProductName length is greater than 5 AND UnitPrice is less than 20, sort by ProductName ascending, and print the result:",
+      "Matplotlib\nUsing the lists regions = ['North', 'South', 'East', 'West'] and sales = [120, 90, 150, 80], create a bar chart where bars with sales greater than 100 are colored 'green' and others 'red'. Add title 'Regional Sales', x-axis label 'Region', y-axis label 'Sales', and annotate each bar with its value. Display the plot:"
+    ],
+    "concepts": [
+      {
+        "slug": "exponent-operator-parentheses-precedence",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-keys-iteration-order",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "dict-comprehension-conditional",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "groupby-column-index-difference",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-method",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-text-parameters-usage",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-replace-return-vs-inplace",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-update-vs-assignment",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-start-parameter-effect",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-assign-new-column-length-mismatch",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-inclusive-exclusive-boundary",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-vs-barh-axis-swap",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-expression-evaluation-with-cast",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "list-clear-vs-reassignment",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "zip-multiple-lists-length-behavior",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-order-of-operations",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-or-conditions-parentheses",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-legend-loc-parameter-values",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-count-overlapping",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-zip-enumerate-combined",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "floor-division-modulo-formatted-output",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-conditional-transform-multiple",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-sum-conditional",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-str-len-and-comparison",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-chart-conditional-color-text-annotation",
+        "subject": "Matplotlib"
+      }
+    ],
+    "mastered": [
+      "What does the following code output?\nresult = (2 + 3) ** 2\nprint(result)",
+      "What does the following code output?\nd = {'x': 10, 'y': 20, 'z': 30}\nresult = list(d.keys())\nprint(result[1])",
+      "What does the following code output?\nresult = [x if x % 2 == 0 else x + 1 for x in range(5)]\nprint(result)",
+      "Which statement correctly describes the difference between df.groupby('col')['val'].mean() and df.groupby('col', as_index=False)['val'].mean()?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie', 'Dave']})\nresult = df[df['Name'].str.len() > 4]\nprint(len(result))",
+      "In plt.text(x, y, s, rotation=45), what does the first parameter (x) control?",
+      "What does the following code output?\ndata = ['a', 'b', 'c']\nfor i, v in enumerate(data, start=10):\n    print(i)\n    break",
+      "What is the default behavior of the between() method regarding boundary inclusion?",
+      "When switching from plt.bar() to plt.barh(), what changes in the parameter usage?",
+      "What does the following code output?\nx = 7\ny = 3\nprint(f'{int(x / y)}')",
+      "What error occurs when executing the following code?\noriginal = [1, 2, 3]\ncopy = original\ncopy.clear()\nprint(original)",
+      "What happens when using zip() with lists of different lengths?",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Val': [10, 20, 30]})\ndf['Result'] = df['Val'] + 5 * 2\nprint(df['Result'].iloc[0])",
+      "Which parameter value in plt.legend() places the legend in the upper right corner?",
+      "What does the following code output?\ntext = 'aaaa'\nprint(text.count('aa'))",
+      "What does the following code output?\nkeys = ['a', 'b', 'c']\nvalues = [1, 2, 3]\nd = {k: v*2 for k, v in zip(keys, values)}\nprint(d['b'])",
+      "Variables & Data Types\nCreate variables num = 95 and divisor = 8. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 11, Remainder: 7' using an f-string:",
+      "Data Structures\nGiven the dictionary prices = {'apple': 10, 'banana': 5, 'cherry': 15, 'date': 3}, create a new dictionary containing only items where the price is greater than 5, with each price increased by 2. Print the resulting dictionary:",
+      "Control Flow\nGiven lists items = ['x', 'y', 'z', 'w'] and counts = [10, 25, 15, 30], use enumerate and zip together in a for loop to calculate and print the sum of counts values at odd indices (1, 3):",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the maximum of UnitPrice. Rename the aggregated columns to 'TotalStock' and 'MaxPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where ProductName length is greater than 5 AND UnitPrice is less than 20, sort by ProductName ascending, and print the result:",
+      "Matplotlib\nUsing the lists regions = ['North', 'South', 'East', 'West'] and sales = [120, 90, 150, 80], create a bar chart where bars with sales greater than 100 are colored 'green' and others 'red'. Add title 'Regional Sales', x-axis label 'Region', y-axis label 'Sales', and annotate each bar with its value. Display the plot:"
+    ],
+    "mastered_concepts": [
+      {
+        "slug": "exponent-operator-parentheses-precedence",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-keys-iteration-order",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "dict-comprehension-conditional",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "groupby-column-index-difference",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-method",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-text-parameters-usage",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "enumerate-start-parameter-effect",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "filter-between-inclusive-exclusive-boundary",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-vs-barh-axis-swap",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-expression-evaluation-with-cast",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "list-clear-vs-reassignment",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "zip-multiple-lists-length-behavior",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-order-of-operations",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "plt-legend-loc-parameter-values",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-count-overlapping",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-zip-enumerate-combined",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "floor-division-modulo-formatted-output",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-conditional-transform-multiple",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-sum-conditional",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-str-len-and-comparison",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-chart-conditional-color-text-annotation",
+        "subject": "Matplotlib"
+      }
+    ],
+    "score": 90
+  },
+  {
+    "generated_at": "2026-04-25T18:38:03",
+    "questions": [
+      "What does the following code output?\nx = -17\ny = 5\nprint(x // y, x % y)",
+      "Which statement correctly describes the return value of the .keys() method on a dictionary?",
+      "What does the following code output?\nnames = ['Alice', 'Bob']\nages = [30, 25]\nfor i, (n, a) in enumerate(zip(names, ages), start=10):\n    print(i)",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Val': [10, 20, 30]})\ndf['Result'] = df['Val'] + 5 * 2\nprint(df['Result'].iloc[0])",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie', 'Dave']})\nresult = df[df['Name'].str.len() > 4]\nprint(len(result))",
+      "In plt.text(x, y, s, ha='center', va='top'), what do the 'ha' and 'va' parameters control?",
+      "What does the following code output?\ntext = 'DataScience'\nprint(text[-7:-2])",
+      "What error occurs when executing the following code?\nfs = frozenset([10, 20, 30])\nfs.add(40)",
+      "What does the following code output?\ni = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        break\n    print(i)",
+      "Which pandas method allows aggregating multiple columns with different functions and renaming results in one operation?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'ID': [1, 2, 3, 4, 5], 'Val': [10, 20, 30, 40, 50]})\nresult = df[~df['ID'].isin([2, 4]) & (df['Val'] > 25)]\nprint(len(result))",
+      "What parameter in plt.bar() accepts a list to assign individual colors to each bar?",
+      "What does the following code output?\nx = 'False'\nif x:\n    print('True branch')\nelse:\n    print('False branch')",
+      "What error occurs when executing the following code?\nd = {'x': 10, 'y': 20}\nvalue = d.pop('z')\nprint(value)",
+      "What does the following code output?\nnums = [2, 4, 6, 8]\nprint(all(n % 2 == 0 for n in nums))\nprint(any(n > 10 for n in nums))",
+      "What does df.groupby(['col1', 'col2']).size() return?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Score': [10, 30, 50, 70, 90]})\nresult = df[~df['Score'].between(25, 75)]\nprint(len(result))",
+      "Which parameter controls the thickness of bars in plt.barh()?",
+      "What does the following code output?\na = 17\nb = 5\nprint(f'Result: {a // b}, Remainder: {a % b}')",
+      "What does the following code output?\nresult = [x if x % 3 == 0 else x * 2 for x in range(5)]\nprint(result)",
+      "Variables & Data Types\nCreate variables num = 95 and divisor = 8. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 11, Remainder: 7' using an f-string:",
+      "Data Structures\nGiven the dictionary stock = {'A': 10, 'B': 15, 'C': 20, 'D': 25}, create a new dictionary using dictionary comprehension where only keys with values greater than 15 are included, and each value is increased by 5. Print the resulting dictionary:",
+      "Control Flow\nGiven names = ['Alice', 'Bob', 'Carol', 'Dave'] and ages = [22, 35, 28, 40], use enumerate and zip together with a for loop to print only entries where the age is greater than 30, in the format 'Index: 1, Name: Bob, Age: 35':",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the maximum of UnitPrice. Rename the aggregated columns to 'TotalStock' and 'MaxPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where CategoryID is NOT in [1, 3], sort by UnitPrice ascending, and display only the first 2 rows. Print the result:",
+      "Matplotlib\nUsing the lists regions = ['North', 'South', 'East', 'West'] and sales = [320, 280, 350, 290], create a bar chart where bars with sales greater than 300 are colored 'green' and others 'red'. Add title 'Regional Sales', x-axis label 'Region', y-axis label 'Sales', enable the grid, and display the plot:"
+    ],
+    "concepts": [
+      {
+        "slug": "floor-division-negative-dividend",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-keys-method-return-type",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-start-index-combined",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-order-of-operations",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-len-comparison-combined",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-text-ha-va-parameters",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-slice-negative-indices-reverse",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "frozenset-attribute-error-on-add",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "while-loop-increment-placement",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-not-between-and-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-color-conditional-list-comprehension",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "bool-cast-truthy-falsy-edge-case",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-pop-missing-key-with-default",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "any-all-generator-truthy-falsy",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-exclusive-boundaries-negated",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-barh-height-parameter",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-round-division-remainder",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-conditional",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "floor-division-modulo-f-string-formatting",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-filter-multiply-value",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-filter-sum-even-indices",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-agg-rename-column",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-not-between-and-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-chart-conditional-color-grid",
+        "subject": "Matplotlib"
+      }
+    ],
+    "mastered": [
+      "What does the following code output?\nx = -17\ny = 5\nprint(x // y, x % y)",
+      "Which statement correctly describes the return value of the .keys() method on a dictionary?",
+      "What does the following code output?\nnames = ['Alice', 'Bob']\nages = [30, 25]\nfor i, (n, a) in enumerate(zip(names, ages), start=10):\n    print(i)",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Val': [10, 20, 30]})\ndf['Result'] = df['Val'] + 5 * 2\nprint(df['Result'].iloc[0])",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie', 'Dave']})\nresult = df[df['Name'].str.len() > 4]\nprint(len(result))",
+      "In plt.text(x, y, s, ha='center', va='top'), what do the 'ha' and 'va' parameters control?",
+      "What does the following code output?\ntext = 'DataScience'\nprint(text[-7:-2])",
+      "What error occurs when executing the following code?\nfs = frozenset([10, 20, 30])\nfs.add(40)",
+      "What does the following code output?\ni = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        break\n    print(i)",
+      "Which pandas method allows aggregating multiple columns with different functions and renaming results in one operation?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'ID': [1, 2, 3, 4, 5], 'Val': [10, 20, 30, 40, 50]})\nresult = df[~df['ID'].isin([2, 4]) & (df['Val'] > 25)]\nprint(len(result))",
+      "What parameter in plt.bar() accepts a list to assign individual colors to each bar?",
+      "What does the following code output?\nx = 'False'\nif x:\n    print('True branch')\nelse:\n    print('False branch')",
+      "What error occurs when executing the following code?\nd = {'x': 10, 'y': 20}\nvalue = d.pop('z')\nprint(value)",
+      "What does the following code output?\nnums = [2, 4, 6, 8]\nprint(all(n % 2 == 0 for n in nums))\nprint(any(n > 10 for n in nums))",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Score': [10, 30, 50, 70, 90]})\nresult = df[~df['Score'].between(25, 75)]\nprint(len(result))",
+      "Which parameter controls the thickness of bars in plt.barh()?",
+      "What does the following code output?\na = 17\nb = 5\nprint(f'Result: {a // b}, Remainder: {a % b}')",
+      "What does the following code output?\nresult = [x if x % 3 == 0 else x * 2 for x in range(5)]\nprint(result)",
+      "Variables & Data Types\nCreate variables num = 95 and divisor = 8. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 11, Remainder: 7' using an f-string:",
+      "Data Structures\nGiven the dictionary stock = {'A': 10, 'B': 15, 'C': 20, 'D': 25}, create a new dictionary using dictionary comprehension where only keys with values greater than 15 are included, and each value is increased by 5. Print the resulting dictionary:",
+      "Control Flow\nGiven names = ['Alice', 'Bob', 'Carol', 'Dave'] and ages = [22, 35, 28, 40], use enumerate and zip together with a for loop to print only entries where the age is greater than 30, in the format 'Index: 1, Name: Bob, Age: 35':",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the maximum of UnitPrice. Rename the aggregated columns to 'TotalStock' and 'MaxPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where CategoryID is NOT in [1, 3], sort by UnitPrice ascending, and display only the first 2 rows. Print the result:"
+    ],
+    "mastered_concepts": [
+      {
+        "slug": "floor-division-negative-dividend",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-keys-method-return-type",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-start-index-combined",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-order-of-operations",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-len-comparison-combined",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-text-ha-va-parameters",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-slice-negative-indices-reverse",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "frozenset-attribute-error-on-add",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "while-loop-increment-placement",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-not-between-and-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-color-conditional-list-comprehension",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "bool-cast-truthy-falsy-edge-case",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-pop-missing-key-with-default",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "any-all-generator-truthy-falsy",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "filter-between-exclusive-boundaries-negated",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-barh-height-parameter",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-round-division-remainder",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-conditional",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "floor-division-modulo-f-string-formatting",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-filter-multiply-value",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-filter-sum-even-indices",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-agg-rename-column",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-not-between-and-sort-head",
+        "subject": "Pandas B"
+      }
+    ],
+    "score": 88
+  },
+  {
+    "generated_at": "2026-04-26T11:19:36",
+    "questions": [
+      "What does the following code output?\nresult = -2 ** 3\nprint(result)",
+      "What is the type of the object created by the following code?\nx = (5)\nprint(type(x))",
+      "What does the following code output?\nscore = 82\ngrade = 'A' if score >= 90 else ('B' if score >= 80 else 'C')\nprint(grade)",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Val': [10, 20, 30]})\ndf['Result'] = df['Val'] * 2 + 10\nprint(df['Result'].iloc[0])",
+      "What does df[df['Price'].between(10, 50)] include by default?",
+      "In plt.text(x, y, s, rotation=90), what does the rotation parameter control?",
+      "What does the following code output?\nprint(-17 // 5)",
+      "What error occurs when executing the following code?\noriginal = [1, 2, 3]\ncopy = original\ncopy.clear()\nprint(original)",
+      "What does all([]) return?",
+      "Which method allows you to apply different aggregation functions to different columns in a groupby operation?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'ID': [1, 2, 3, 4, 5], 'Val': [10, 20, 30, 40, 50]})\nresult = df[~df['ID'].isin([2, 4])]\nprint(len(result))",
+      "In plt.subplot(3, 2, 4), what does the second parameter (2) represent?",
+      "What does the following code output?\ntext = 'aaabaaabaaab'\nprint(text.count('aaa'))",
+      "What is the key difference between using dict.get() and dict.pop() with a default value?",
+      "What does the following code output?\na = [2, 4, 6, 8]\nb = [1, 3, 5, 7]\ntotal = 0\nfor i, (x, y) in enumerate(zip(a, b)):\n    if i % 2 == 0:\n        total += x + y\nprint(total)",
+      "What does df.groupby(['col1', 'col2']).size() return?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie', 'Dave']})\nresult = df[(df['Name'].str.len() > 4) & (df['Name'].str.startswith('C'))]\nprint(len(result))",
+      "Which parameter controls the width of bars in plt.bar()?",
+      "What does the following code output?\nrate = 0.345\nprint(f'{rate:.1%}')",
+      "What error occurs when executing the following code?\nfs1 = frozenset([1, 2, 3])\nfs2 = frozenset([3, 4, 5])\nresult = fs1 | fs2\nprint(result)",
+      "Variables & Data Types\nCreate variables dividend = 89 and divisor = 7. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 12, Remainder: 5' using an f-string:",
+      "Data Structures\nGiven lists keys = ['x', 'y', 'z', 'w'] and values = [10, 20, 30, 40], create a dictionary using dictionary comprehension where only keys at even indices (0, 2) are included. Print the dictionary:",
+      "Control Flow\nGiven lists items = ['a', 'b', 'c', 'd'] and counts = [5, 15, 25, 35], use enumerate and zip together in a for loop to calculate and print the sum of counts values at even indices (0, 2):",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the mean of UnitPrice. Rename the aggregated columns to 'TotalStock' and 'AvgPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where CategoryID is NOT in [1, 3] AND UnitPrice is between 15 and 25 (inclusive), sort by UnitPrice descending, and display only the first 2 rows. Print the result:",
+      "Matplotlib\nUsing the lists categories = ['A', 'B', 'C', 'D'] and sales = [130, 95, 150, 80], create a bar chart where bars with sales greater than 100 are colored 'green' and others 'red'. Add title 'Sales by Category', x-axis label 'Category', y-axis label 'Sales', enable the grid, and display the plot:"
+    ],
+    "concepts": [
+      {
+        "slug": "exponent-negative-base-parentheses",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "tuple-single-element-parentheses-only",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "ternary-operator-nested-condition",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-scalar-operation-order",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-inclusive-default",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-text-rotation-parameter",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "floor-division-negative-dividend",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "list-reference-vs-copy-mutation",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "any-all-false-empty-list",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-agg-rename-column",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-isin-negation-sort",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-subplot-parameter-meaning",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-count-non-overlapping-substrings",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-get-vs-pop-side-effects",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-conditional-accumulation",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-len-combined-condition",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-width-parameter-usage",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-percentage-format-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "frozenset-union-operation-immutability",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "floor-division-modulo-f-string-formatting",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-key-filter-at-even-index",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-filter-sum-even-indices",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-agg-rename-column",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-not-between-and-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-chart-conditional-color-grid",
+        "subject": "Matplotlib"
+      }
+    ],
+    "mastered": [
+      "What does the following code output?\nresult = -2 ** 3\nprint(result)",
+      "What is the type of the object created by the following code?\nx = (5)\nprint(type(x))",
+      "What does the following code output?\nscore = 82\ngrade = 'A' if score >= 90 else ('B' if score >= 80 else 'C')\nprint(grade)",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Val': [10, 20, 30]})\ndf['Result'] = df['Val'] * 2 + 10\nprint(df['Result'].iloc[0])",
+      "What does df[df['Price'].between(10, 50)] include by default?",
+      "In plt.text(x, y, s, rotation=90), what does the rotation parameter control?",
+      "What does the following code output?\nprint(-17 // 5)",
+      "What error occurs when executing the following code?\noriginal = [1, 2, 3]\ncopy = original\ncopy.clear()\nprint(original)",
+      "Which method allows you to apply different aggregation functions to different columns in a groupby operation?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'ID': [1, 2, 3, 4, 5], 'Val': [10, 20, 30, 40, 50]})\nresult = df[~df['ID'].isin([2, 4])]\nprint(len(result))",
+      "In plt.subplot(3, 2, 4), what does the second parameter (2) represent?",
+      "What does the following code output?\ntext = 'aaabaaabaaab'\nprint(text.count('aaa'))",
+      "What is the key difference between using dict.get() and dict.pop() with a default value?",
+      "What does the following code output?\na = [2, 4, 6, 8]\nb = [1, 3, 5, 7]\ntotal = 0\nfor i, (x, y) in enumerate(zip(a, b)):\n    if i % 2 == 0:\n        total += x + y\nprint(total)",
+      "What does df.groupby(['col1', 'col2']).size() return?",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'Name': ['Alice', 'Bob', 'Charlie', 'Dave']})\nresult = df[(df['Name'].str.len() > 4) & (df['Name'].str.startswith('C'))]\nprint(len(result))",
+      "Which parameter controls the width of bars in plt.bar()?",
+      "What does the following code output?\nrate = 0.345\nprint(f'{rate:.1%}')",
+      "What error occurs when executing the following code?\nfs1 = frozenset([1, 2, 3])\nfs2 = frozenset([3, 4, 5])\nresult = fs1 | fs2\nprint(result)",
+      "Variables & Data Types\nCreate variables dividend = 89 and divisor = 7. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 12, Remainder: 5' using an f-string:",
+      "Data Structures\nGiven lists keys = ['x', 'y', 'z', 'w'] and values = [10, 20, 30, 40], create a dictionary using dictionary comprehension where only keys at even indices (0, 2) are included. Print the dictionary:",
+      "Control Flow\nGiven lists items = ['a', 'b', 'c', 'd'] and counts = [5, 15, 25, 35], use enumerate and zip together in a for loop to calculate and print the sum of counts values at even indices (0, 2):",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the mean of UnitPrice. Rename the aggregated columns to 'TotalStock' and 'AvgPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where CategoryID is NOT in [1, 3] AND UnitPrice is between 15 and 25 (inclusive), sort by UnitPrice descending, and display only the first 2 rows. Print the result:",
+      "Matplotlib\nUsing the lists categories = ['A', 'B', 'C', 'D'] and sales = [130, 95, 150, 80], create a bar chart where bars with sales greater than 100 are colored 'green' and others 'red'. Add title 'Sales by Category', x-axis label 'Category', y-axis label 'Sales', enable the grid, and display the plot:"
+    ],
+    "mastered_concepts": [
+      {
+        "slug": "exponent-negative-base-parentheses",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "tuple-single-element-parentheses-only",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "ternary-operator-nested-condition",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-scalar-operation-order",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-inclusive-default",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-text-rotation-parameter",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "floor-division-negative-dividend",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "list-reference-vs-copy-mutation",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "dataframe-groupby-agg-rename-column",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-isin-negation-sort",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-subplot-parameter-meaning",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-count-non-overlapping-substrings",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-get-vs-pop-side-effects",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-conditional-accumulation",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-len-combined-condition",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-width-parameter-usage",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-percentage-format-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "frozenset-union-operation-immutability",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "floor-division-modulo-f-string-formatting",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-key-filter-at-even-index",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-filter-sum-even-indices",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-agg-rename-column",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-combined-not-between-and-sort-head",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-chart-conditional-color-grid",
+        "subject": "Matplotlib"
+      }
+    ],
+    "score": 96
+  },
+  {
+    "generated_at": "2026-05-31T21:14:47",
+    "questions": [
+      "What does the following code output?\nx = 47\ny = 6\nprint(f'{x // y}, {x % y}')",
+      "What does the following code output?\nd = {'a': 5, 'b': 12, 'c': 8, 'd': 15}\nresult = {k: 'high' if v > 10 else 'low' for k, v in d.items()}\nprint(result)",
+      "What does the following code output?\nitems = ['p', 'q', 'r', 's']\nvals = [7, 14, 9, 18]\ntotal = 0\nfor i, (item, val) in enumerate(zip(items, vals)):\n    if i % 2 == 0:\n        total += val\nprint(total)",
+      "Which pandas method allows you to group by a column and compute different aggregations for multiple columns, then rename the output columns in one operation?",
+      "What is the correct way to filter a DataFrame to show rows where the 'Name' column starts with either 'A' or 'B'?",
+      "In plt.text(x, y, s, rotation=45), what does the parameter 'x' control?",
+      "What does the following code output?\nword = 'DataScience'\nprint(word[-3:1:-2])",
+      "Which of the following statements is true about tuples?",
+      "What does the following code output?\nvalue = 65\nresult = 'Low' if value < 50 else ('Medium' if value < 70 else 'High')\nprint(result)",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Amount': [200, 400, 600]})\ndf['Amount'] = df['Amount'] / 100\nprint(df['Amount'].iloc[2])",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'ID': [1, 2, 3, 4, 5], 'Score': [20, 40, 60, 80, 100]})\nresult = df[~df['Score'].between(30, 70) & df['ID'].isin([1, 3, 5])]\nprint(len(result))",
+      "In plt.subplot(3, 2, 5), what does the third parameter (5) represent?",
+      "What does the following code output?\nrate = 0.6789\nprint(f'{rate:.3%}')",
+      "Which statement is correct about iterating over a dictionary?",
+      "What does the following code output?\nkeys = ['x', 'y', 'z']\nnums = [10, 20, 30]\ntotal = 0\nfor i, (k, n) in enumerate(zip(keys, nums)):\n    if i in [0, 2]:\n        total += n\nprint(total)",
+      "What is the main difference between df.groupby('col').size() and df.groupby('col').count() when there are null values in the DataFrame?",
+      "Which of the following correctly filters rows where the 'Product' column ends with 'e', case-sensitive?",
+      "When switching from plt.bar() to plt.barh(), which parameter changes from 'width' to 'height'?",
+      "What does the following code output?\nresult = (-2) ** 3\nprint(result)",
+      "What is the final value of lst after executing the following code?\nlst = [1, 2, 3]\nlst.append([4, 5])\nlst.extend([6])\nprint(len(lst))",
+      "Variables & Data Types\nCreate variables dividend = 73 and divisor = 9. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 8, Remainder: 1' using an f-string:",
+      "Data Structures\nGiven the dictionary prices = {'apple': 8, 'banana': 3, 'cherry': 12, 'date': 6}, create a new dictionary containing only items where the price is greater than 5, with each price doubled. Print the resulting dictionary:",
+      "Control Flow\nGiven lists labels = ['a', 'b', 'c', 'd'] and values = [8, 15, 12, 20], use enumerate and zip together in a for loop to calculate and print the sum of values at even indices (0, 2):",
+      "Pandas A\nUsing the DataFrame df, group by CategoryID and compute the sum of UnitsInStock and the mean of UnitPrice. Rename the aggregated columns to 'TotalStock' and 'AvgPrice'. Print the result:",
+      "Pandas B\nFilter the DataFrame to show products where UnitPrice is NOT between 12 and 20 AND UnitsInStock is greater than 15, then sort by ProductID ascending and print the result:",
+      "Matplotlib\nUsing the lists categories = ['W', 'X', 'Y', 'Z'] and sales = [110, 85, 130, 95], create a bar chart where bars with sales greater than 100 are colored 'blue' and others 'orange'. Add title 'Sales Report', x-axis label 'Category', y-axis label 'Sales', enable the grid, and display the plot:"
+    ],
+    "concepts": [
+      {
+        "slug": "floor-division-modulo-combined-calculation",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-conditional-value-assignment",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-filter-sum-conditional-index",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-startswith-tuple-multiple-prefixes",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-subplot-parameter-meaning",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-slice-negative-step-with-range",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "tuple-concatenation-immutability",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "nested-ternary-operator-multi-threshold",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-division-with-scalar",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-negated-and-isin-combined",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-subplot-parameter-meaning",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-percentage-format-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-keys-iteration-order",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "for-loop-enumerate-zip-conditional-sum",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "groupby-size-vs-count-with-nulls",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-startswith-case-sensitivity",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-bar-vs-barh-axis-swap",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "exponent-operator-negative-base",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "list-append-single-element-vs-extend",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "floor-division-modulo-f-string-formatting",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-filter-transform",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-conditional-accumulation",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-agg-rename-column",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-negated-multiple-condition",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "bar-chart-conditional-color-grid",
+        "subject": "Matplotlib"
+      }
+    ],
+    "mastered": [
+      "What does the following code output?\nx = 47\ny = 6\nprint(f'{x // y}, {x % y}')",
+      "What does the following code output?\nd = {'a': 5, 'b': 12, 'c': 8, 'd': 15}\nresult = {k: 'high' if v > 10 else 'low' for k, v in d.items()}\nprint(result)",
+      "What does the following code output?\nitems = ['p', 'q', 'r', 's']\nvals = [7, 14, 9, 18]\ntotal = 0\nfor i, (item, val) in enumerate(zip(items, vals)):\n    if i % 2 == 0:\n        total += val\nprint(total)",
+      "Which pandas method allows you to group by a column and compute different aggregations for multiple columns, then rename the output columns in one operation?",
+      "What is the correct way to filter a DataFrame to show rows where the 'Name' column starts with either 'A' or 'B'?",
+      "In plt.text(x, y, s, rotation=45), what does the parameter 'x' control?",
+      "What does the following code output?\nword = 'DataScience'\nprint(word[-3:1:-2])",
+      "What does the following code output?\nvalue = 65\nresult = 'Low' if value < 50 else ('Medium' if value < 70 else 'High')\nprint(result)",
+      "What does the following code produce?\nimport pandas as pd\ndf = pd.DataFrame({'Amount': [200, 400, 600]})\ndf['Amount'] = df['Amount'] / 100\nprint(df['Amount'].iloc[2])",
+      "What does the following code return?\nimport pandas as pd\ndf = pd.DataFrame({'ID': [1, 2, 3, 4, 5], 'Score': [20, 40, 60, 80, 100]})\nresult = df[~df['Score'].between(30, 70) & df['ID'].isin([1, 3, 5])]\nprint(len(result))",
+      "In plt.subplot(3, 2, 5), what does the third parameter (5) represent?",
+      "What does the following code output?\nrate = 0.6789\nprint(f'{rate:.3%}')",
+      "Which statement is correct about iterating over a dictionary?",
+      "What does the following code output?\nkeys = ['x', 'y', 'z']\nnums = [10, 20, 30]\ntotal = 0\nfor i, (k, n) in enumerate(zip(keys, nums)):\n    if i in [0, 2]:\n        total += n\nprint(total)",
+      "What is the main difference between df.groupby('col').size() and df.groupby('col').count() when there are null values in the DataFrame?",
+      "What does the following code output?\nresult = (-2) ** 3\nprint(result)",
+      "What is the final value of lst after executing the following code?\nlst = [1, 2, 3]\nlst.append([4, 5])\nlst.extend([6])\nprint(len(lst))",
+      "Variables & Data Types\nCreate variables dividend = 73 and divisor = 9. Use floor division and modulo operators to calculate the quotient and remainder. Print a formatted string: 'Quotient: 8, Remainder: 1' using an f-string:"
+    ],
+    "mastered_concepts": [
+      {
+        "slug": "floor-division-modulo-combined-calculation",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-comprehension-conditional-value-assignment",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "enumerate-zip-filter-sum-conditional-index",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-groupby-multiple-columns-agg-rename",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-str-startswith-tuple-multiple-prefixes",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-subplot-parameter-meaning",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "string-slice-negative-step-with-range",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "nested-ternary-operator-multi-threshold",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "dataframe-column-arithmetic-division-with-scalar",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "filter-between-negated-and-isin-combined",
+        "subject": "Pandas B"
+      },
+      {
+        "slug": "plt-subplot-parameter-meaning",
+        "subject": "Matplotlib"
+      },
+      {
+        "slug": "f-string-percentage-format-precision",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "dict-keys-iteration-order",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "for-loop-enumerate-zip-conditional-sum",
+        "subject": "Control Flow"
+      },
+      {
+        "slug": "groupby-size-vs-count-with-nulls",
+        "subject": "Pandas A"
+      },
+      {
+        "slug": "exponent-operator-negative-base",
+        "subject": "Variables & Data Types"
+      },
+      {
+        "slug": "list-append-single-element-vs-extend",
+        "subject": "Data Structures"
+      },
+      {
+        "slug": "floor-division-modulo-f-string-formatting",
+        "subject": "Variables & Data Types"
+      }
+    ],
+    "score": 42
+  }
+]

@@ -82,13 +82,13 @@ button { font-family: inherit; cursor: pointer; }
 <!-- ============ Shared constants ============ -->
 <script type="text/babel">
 const SUBJECT_COLORS = {
-  "Control Flow":    "oklch(0.75 0.14 290)",
-  "Data Structures": "oklch(0.75 0.14 210)",
-  "NumPy":           "oklch(0.75 0.14 160)",
-  "Pandas":          "oklch(0.75 0.14 60)",
-  "Matplotlib":      "oklch(0.75 0.14 20)",
-  "Functions":       "oklch(0.75 0.14 330)",
-  "Best Practices":  "oklch(0.75 0.14 110)",
+  "Variables & Data Types": "oklch(0.75 0.14 290)",
+  "Data Structures":        "oklch(0.75 0.14 210)",
+  "Built-in Functions":     "oklch(0.75 0.14 160)",
+  "Control Flow":           "oklch(0.75 0.14 330)",
+  "Pandas A":               "oklch(0.75 0.14 60)",
+  "Pandas B":               "oklch(0.75 0.14 40)",
+  "Matplotlib":             "oklch(0.75 0.14 20)",
 };
 
 function subjectColor(subject) {
@@ -580,19 +580,16 @@ const CodeCard = ({ q, idx, answer, onAnswer }) => {
       </div>
       <div style={{ padding: "22px 26px 26px" }}>
         <p style={{ margin: "0 0 14px", fontSize: 16, color: "var(--fg-0)", fontWeight: 500 }}>{q.prompt}</p>
-        {q.setup_code && (
-          <div style={{ marginBottom: 14 }}>
+        {q.setup_code && q.setup_code.trim() && (
+          <div style={{ marginBottom: 22 }}>
             <div style={{ marginBottom: 6, display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--f-mono)", letterSpacing: 0.5, textTransform: "uppercase" }}>Given</span>
+              <span style={{ fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--f-mono)", letterSpacing: 0.5, textTransform: "uppercase" }}>
+                Setup · runs before your code
+              </span>
               <span style={{ flex: 1, height: 1, background: "var(--line-soft)" }} />
+              <Tag color="oklch(0.75 0.14 160)">READ-ONLY</Tag>
             </div>
-            <pre style={{
-              margin: 0, padding: "10px 14px",
-              background: "var(--bg-inset)",
-              border: "1px solid var(--line)",
-              borderRadius: "var(--r-md)", fontFamily: "var(--f-mono)", fontSize: 13,
-              color: "var(--fg-1)", lineHeight: 1.55, overflow: "auto",
-            }}>{q.setup_code}</pre>
+            <CodeBlock code={q.setup_code} small />
           </div>
         )}
         <div style={{ marginBottom: 8, display: "flex", alignItems: "center", gap: 8 }}>
@@ -661,9 +658,10 @@ Object.assign(window, { MCQCard, CodeCard });
 
 <!-- ============ Dashboard ============ -->
 <script type="text/babel">
-const Dashboard = ({ onGenerate, generating, historyData }) => {
+const Dashboard = ({ onGenerate, generating, historyData, apiOnline }) => {
   const sessions = historyData?.sessions || [];
   const stats = historyData?.stats || {};
+  const subjectMastery = historyData?.subject_mastery || null;
 
   const sessionsCount = stats.sessions_count ?? sessions.length;
   const totalSeen = stats.total_questions_seen ?? 0;
@@ -688,17 +686,20 @@ const Dashboard = ({ onGenerate, generating, historyData }) => {
             <span style={{ fontSize: 12, color: "var(--fg-3)", fontFamily: "var(--f-mono)" }}>
               20 MCQ + 6 code · 105 min · 100 pts
             </span>
+            {apiOnline === false && <Tag color="var(--warn)">OFFLINE · preview mode</Tag>}
+            {apiOnline === true && <Tag color="var(--ok)">● API connected</Tag>}
           </div>
           <h1 style={{ margin: "0 0 14px", fontSize: 38, fontWeight: 600, color: "var(--fg-0)", letterSpacing: -1, lineHeight: 1.1, maxWidth: 620 }}>
             Your personalised Python exam is ready to generate.
           </h1>
           <p style={{ margin: "0 0 28px", fontSize: 15, color: "var(--fg-2)", maxWidth: 560, lineHeight: 1.6 }}>
-            Questions are drafted from your course notebooks covering control flow, data structures, NumPy, Pandas, Matplotlib and functions. Recently-mastered items are automatically excluded.
+            Questions are drafted from your course notebooks covering variables &amp; data types, data structures, built-in functions, control flow, Pandas (A &amp; B) and Matplotlib. Recently-mastered items are automatically excluded.
           </p>
           <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
             <Btn variant="primary" size="lg" icon={generating ? "loader" : "sparkle"} onClick={onGenerate} disabled={generating}>
               {generating ? "Generating exam…" : "Generate new exam"}
             </Btn>
+            <Btn variant="ghost" size="lg" icon="history">View history</Btn>
           </div>
         </div>
       </div>
@@ -727,6 +728,47 @@ const Dashboard = ({ onGenerate, generating, historyData }) => {
           </div>
         ))}
       </div>
+
+      {/* subject mastery */}
+      {subjectMastery && subjectMastery.length > 0 && (
+        <section style={{ marginBottom: 40 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 18 }}>
+            <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: "var(--fg-0)" }}>Subject mastery</h2>
+            <span style={{ fontSize: 12, color: "var(--fg-3)", fontFamily: "var(--f-mono)" }}>mastered / seen</span>
+          </div>
+          <div style={{ background: "var(--bg-1)", border: "1px solid var(--line)", borderRadius: "var(--r-lg)", padding: 4 }}>
+            {subjectMastery.map((s, i) => {
+              const pct = s.seen > 0 ? Math.round((s.mastered / s.seen) * 100) : 0;
+              const color = subjectColor(s.subject);
+              return (
+                <div key={i} style={{
+                  display: "grid", gridTemplateColumns: "180px 1fr 90px 60px",
+                  alignItems: "center", gap: 18, padding: "14px 18px",
+                  borderBottom: i < subjectMastery.length - 1 ? "1px solid var(--line-soft)" : "none",
+                }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <span style={{ width: 8, height: 8, borderRadius: "50%", background: color, boxShadow: `0 0 8px ${color}` }} />
+                    <span style={{ color: "var(--fg-0)", fontSize: 13, fontWeight: 500 }}>{s.subject}</span>
+                  </div>
+                  <div style={{ height: 6, background: "var(--bg-inset)", borderRadius: 3, overflow: "hidden" }}>
+                    <div style={{
+                      height: "100%", width: `${pct}%`,
+                      background: `linear-gradient(90deg, ${color}, color-mix(in oklch, ${color} 70%, white))`,
+                      transition: "width 300ms",
+                    }} />
+                  </div>
+                  <span style={{ fontFamily: "var(--f-mono)", fontSize: 12, color: "var(--fg-2)", textAlign: "right" }}>
+                    {s.mastered} / {s.seen}
+                  </span>
+                  <span style={{ fontFamily: "var(--f-mono)", fontSize: 13, color: "var(--fg-0)", fontWeight: 500, textAlign: "right" }}>
+                    {pct}%
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* recent sessions */}
       {sessions.length > 0 && (
@@ -1091,15 +1133,16 @@ const App = () => {
   const [generating, setGenerating] = React.useState(false);
   const [submitting, setSubmitting] = React.useState(false);
   const [historyData, setHistoryData] = React.useState(null);
+  const [apiOnline, setApiOnline] = React.useState(null);
   const [error, setError] = React.useState(null);
   const generatedAt = React.useRef("—");
 
   // Fetch history on mount
   React.useEffect(() => {
     fetch("/api/history")
-      .then(r => r.json())
+      .then(r => { setApiOnline(r.ok); return r.json(); })
       .then(data => setHistoryData(data))
-      .catch(() => setHistoryData({ sessions: [], stats: {} }));
+      .catch(() => { setApiOnline(false); setHistoryData({ sessions: [], stats: {} }); });
   }, []);
 
   // Countdown timer during exam
@@ -1151,9 +1194,9 @@ const App = () => {
   // Refresh history after returning to dashboard
   const refreshHistory = () => {
     fetch("/api/history")
-      .then(r => r.json())
+      .then(r => { setApiOnline(r.ok); return r.json(); })
       .then(data => setHistoryData(data))
-      .catch(() => {});
+      .catch(() => setApiOnline(false));
   };
 
   // Submit exam for grading
@@ -1196,7 +1239,7 @@ const App = () => {
       <div style={{ minHeight: "100vh", position: "relative", zIndex: 1 }}>
         <TopBar onScreenChange={(s) => { if (s === "exam" && !exam) return; setScreen(s); }} screen={screen} />
         {error && <ErrorBanner message={error} onDismiss={() => setError(null)} />}
-        <Dashboard onGenerate={handleGenerate} generating={generating} historyData={historyData} />
+        <Dashboard onGenerate={handleGenerate} generating={generating} historyData={historyData} apiOnline={apiOnline} />
         {generating && <LoadingOverlay message="Generating your exam with Claude…" />}
       </div>
     );
